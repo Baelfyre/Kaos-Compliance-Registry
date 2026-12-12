@@ -1,4 +1,4 @@
-# Orchestra Compliance Registry
+# Kaos Compliance Registry
 
 **Public, versioned compliance intelligence for governed software and AI-assisted development.**
 
@@ -85,13 +85,13 @@ Registry R5-R6 are canonical on `main` and provide a machine-readable compatibil
 - `schema/release-delta.schema.json` validates R6 release-delta evidence.
 - `scripts/release_delta.py` deterministically compares Registry roots and classifies compatible, revalidation, unsupported-capability, and human-review impacts.
 
-The canonical R5 capability manifest was reconciled byte-for-byte with Orchestra's O1-O6 compatibility fixture before Registry R1-R6 merged. `registry-v0.3.0` was the first trusted release containing R5-R6; `registry-v0.4.0` preserves those contracts and adds the trusted R7 surface. Consumers pinned to immutable `registry-v0.2.0` must continue using Orchestra's explicit v0.2 legacy compatibility profile rather than inventing capability metadata that release did not contain.
+The canonical R5 capability manifest was reconciled byte-for-byte with Kaos's O1-O6 compatibility fixture before Registry R1-R6 merged. `registry-v0.3.0` was the first trusted release containing R5-R6; `registry-v0.4.0` preserves those contracts and adds the trusted R7 surface. Consumers pinned to immutable `registry-v0.2.0` must continue using Kaos's explicit v0.2 legacy compatibility profile rather than inventing capability metadata that release did not contain.
 
 See [`docs/ADAPTIVE_CONSUMPTION_CONTRACTS.md`](docs/ADAPTIVE_CONSUMPTION_CONTRACTS.md).
 
 ## Token-efficient query architecture
 
-**R7.1 through R7.9 are implemented and validated; trusted `registry-v0.4.0` is published and immutable-verified; canonical Orchestra O7.7 joint conformance is complete and `PASS`.** Canonical Registry JSON remains authority. R7 adds deterministic typed reads, a rebuildable verified-release index, bounded projections/context budgets, trusted-release verification/cache installation, and a read-only MCP transport that delegates to the same query gateway.
+**R7.1 through R7.9 are implemented and validated; trusted `registry-v0.4.0` is published and immutable-verified; canonical Kaos O7.7 joint conformance is complete and `PASS`.** Canonical Registry JSON remains authority. R7 adds deterministic typed reads, a rebuildable verified-release index, bounded projections/context budgets, trusted-release verification/cache installation, and a read-only MCP transport that delegates to the same query gateway.
 
 Machine terminal state: [`machine/r7-surface.v1.json`](machine/r7-surface.v1.json)  
 Human architecture: [`docs/TOKEN_EFFICIENT_QUERY_ARCHITECTURE_R7.md`](docs/TOKEN_EFFICIENT_QUERY_ARCHITECTURE_R7.md)
