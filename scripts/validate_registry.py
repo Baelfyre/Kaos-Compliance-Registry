@@ -30,6 +30,7 @@ EXPECTED_RECORDS = {
     "providers": "registry/providers.json",
     "source_status": "registry/source-status.json",
     "review_due": "registry/review-due.json",
+    "technology_stack_catalog": "registry/technology-stack-catalog.json",
 }
 
 SOURCE_WATCH_CANDIDATE_PATH = "machine/source-watch-candidate.json"
@@ -168,6 +169,37 @@ def validate(
         providers = load_json(root / "registry" / "providers.json").get("providers", [])
         source_status = load_json(root / "registry" / "source-status.json").get("entries", [])
         review_due = load_json(root / "registry" / "review-due.json").get("entries", [])
+        catalog = load_json(root / EXPECTED_RECORDS["technology_stack_catalog"])
+        if catalog.get("schema_version") != "kaos.technology-stack-catalog.v1":
+            raise ValueError("technology stack catalog has unsupported schema_version")
+        if catalog.get("catalog_id") != "kaos.technology-stack-catalog" or catalog.get("authority") != "REFERENCE_ONLY":
+            raise ValueError("technology stack catalog identity or authority is invalid")
+        if catalog.get("status") not in {"DRAFT", "ADOPTED"}:
+            raise ValueError("technology stack catalog status is unsupported")
+        catalog_version = catalog.get("catalog_version")
+        if not isinstance(catalog_version, str) or VERSION_TOKEN_RE.fullmatch(catalog_version) is None:
+            raise ValueError("technology stack catalog version is invalid")
+        matrices = catalog.get("matrices")
+        if not isinstance(matrices, list) or not matrices or not all(isinstance(item, dict) for item in matrices):
+            raise ValueError("technology stack catalog matrices must be a non-empty array of objects")
+        ids(matrices, "matrix_id", "technology stack matrix")
+        catalog_row_count = 0
+        for matrix in matrices:
+            matrix_id = matrix["matrix_id"]
+            columns = string_list(matrix.get("columns"), f"technology stack matrix {matrix_id} columns", require_nonempty=True)
+            if len(columns) != len(set(columns)):
+                raise ValueError(f"technology stack matrix {matrix_id} has duplicate columns")
+            rows = matrix.get("rows")
+            if not isinstance(rows, list) or not rows or not all(isinstance(item, dict) for item in rows):
+                raise ValueError(f"technology stack matrix {matrix_id} rows must be a non-empty array of objects")
+            ids(rows, "row_id", f"technology stack row in {matrix_id}")
+            for row in rows:
+                values = row.get("values")
+                if not isinstance(values, dict) or set(values) != set(columns):
+                    raise ValueError(f"technology stack row {row.get('row_id')} does not match matrix {matrix_id} columns")
+                if not all(isinstance(value, str) for value in values.values()):
+                    raise ValueError(f"technology stack row {row.get('row_id')} values must be strings")
+            catalog_row_count += len(rows)
         stores = {
             "sources": sources,
             "obligations": obligations,
@@ -291,6 +323,8 @@ def validate(
             "providers": len(providers),
             "source_status": len(source_status),
             "review_due": len(review_due),
+            "technology_stack_catalog_matrices": len(matrices),
+            "technology_stack_catalog_rows": catalog_row_count,
         }
         if counts != expected:
             raise ValueError(f"record_counts mismatch: expected {expected}")

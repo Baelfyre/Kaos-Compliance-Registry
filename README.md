@@ -21,6 +21,7 @@ The current trusted distribution combines the bounded **international privacy pi
 | Humans | `README.md` | Quick orientation, coverage, usage, and trust boundaries |
 | AI / agents / tooling | [`README.json`](README.json) | Complete repository map and ordered machine-readable references |
 | Registry consumers | [`registry/manifest.json`](registry/manifest.json) | Canonical editable record map and source-state identity |
+| Stack assessment | [`registry/technology-stack-catalog.json`](registry/technology-stack-catalog.json) | Advisory language and stack comparisons, separate from compliance obligations |
 | Adaptive consumers | [`docs/ADAPTIVE_CONSUMPTION_CONTRACTS.md`](docs/ADAPTIVE_CONSUMPTION_CONTRACTS.md) | R5 capability negotiation and R6 release-delta compatibility contracts |
 | R7 consumers | [`docs/TOKEN_EFFICIENT_QUERY_ARCHITECTURE_R7.md`](docs/TOKEN_EFFICIENT_QUERY_ARCHITECTURE_R7.md) | Deterministic query, projection, trusted-cache, MCP, and benchmark architecture |
 | Source reviewers | [`docs/SOURCE_PROVENANCE_AUDIT.md`](docs/SOURCE_PROVENANCE_AUDIT.md) | Official citations, date provenance, and the latest source rerun |
@@ -42,7 +43,7 @@ Release ID: `378292109`
 Publication workflow run: `33147297345`  
 Machine evidence: [`machine/release-evidence-v0.4.0.json`](machine/release-evidence-v0.4.0.json)
 
-The editable repository remains `0.2.0-dev.1` `DRAFT` source state. Trusted publication is staged by the deterministic release builder and does not rewrite editable source records.
+The editable repository remains `0.2.0-dev.1` `DRAFT` source state. Trusted publication is staged by the deterministic release builder and does not rewrite editable source records. The technology stack catalog is a DRAFT, reference-only source record. Trusted `registry-v0.4.0` remains immutable and does not contain the catalog; Kaos can expose it only after a later trusted release includes it.
 
 ## Source provenance
 
@@ -163,6 +164,7 @@ When prose and a machine record disagree on an exact deterministic fact, use the
 - Applicability to a specific product, organization, user, sector, or processing activity requires explicit review.
 - Automated source-change detection is evidence for review, not legal interpretation.
 - Capability, release-delta, R7 query, and conformance records are compatibility/evidence surfaces, not execution or publication authority.
+- Technology stack comparisons are reference-only engineering guidance and do not create legal obligations, compliance findings, or architecture approval.
 - A platform rule can be mandatory for distribution without being a law.
 - A government or industry framework can be highly relevant without itself being legally binding.
 - Validation proves internal consistency; it does not create legal applicability or publication authority.

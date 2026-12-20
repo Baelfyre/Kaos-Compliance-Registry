@@ -8,6 +8,8 @@ Registry source state and Registry distribution state are separate trust boundar
 
 Machine control metadata lives under `machine/` and is intentionally outside the distributed `registry/` root. `machine/representation-policy.json` and `machine/publication-state.json` support JSON-first agent and tooling consumption without silently changing release bundle bytes, file inventory, or version identity.
 
+The technology stack catalog is a structured record under `registry/`, so a future trusted release includes it in the exact hashed file inventory. It remains reference-only and is not converted into a legal or provider obligation by release inclusion.
+
 ## Candidate identity
 
 A release candidate requires three explicit values:
