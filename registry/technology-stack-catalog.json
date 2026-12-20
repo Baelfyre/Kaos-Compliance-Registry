@@ -1,0 +1,2054 @@
+{
+  "schema_version": "kaos.technology-stack-catalog.v1",
+  "catalog_id": "kaos.technology-stack-catalog",
+  "catalog_version": "0.1.0",
+  "status": "DRAFT",
+  "authority": "REFERENCE_ONLY",
+  "prepared_on": "2026-12-20",
+  "purpose": "Provide a requirements-led comparison of programming languages, frontend and backend stacks, application architectures, plugins, APIs, API providers, databases, and cross-cutting engineering choices.",
+  "positioning": [
+    "This catalog is a decision aid, not a universal default stack or a compliance obligation.",
+    "A project assessment must apply hard requirements first, then compare project-specific priorities and explain tradeoffs.",
+    "Exact vendor prices, support windows, platform limits, and terms are time-sensitive. Record verified date, region, workload, units, and source when material.",
+    "Unknown facts that affect a must-have requirement stay unresolved. Do not convert estimates into measured capacity facts.",
+    "A Steward stack-fit recommendation is an advisory requirements assessment. Clockwork owns technical validation, architecture, and the final selected stack."
+  ],
+  "selection_method": [
+    "Record the project context and minimum intake fields before comparing options.",
+    "Apply must-have requirement gates as Pass, Fail, or Unknown. A failed must-have cannot be offset by strengths elsewhere.",
+    "Rate each relevant dimension as Strong, Conditional, Weak, or Not assessed and state the evidence and tradeoff.",
+    "Record development and operations complexity separately when they differ, plus dependency burden and cost drivers.",
+    "Do not choose a winner by adding scores. If project-specific weights are useful, record them and retain the underlying criteria and unresolved facts.",
+    "Use the smallest architecture and dependency set that satisfies accepted requirements; reassess after material changes."
+  ],
+  "ownership": [
+    {
+      "row_id": "define_project_goals_users_requirements_constraints_priorities_and_acceptable_cost_or_complexity",
+      "values": {
+        "Work": "Define project goals, users, requirements, constraints, priorities, and acceptable cost or complexity",
+        "Proposed owner": "Steward",
+        "Boundary": "Uses project context and evidence; does not invent requirements or capacity numbers"
+      }
+    },
+    {
+      "row_id": "compare_candidate_stacks_against_project_requirements_and_produce_a_reasoned_fit_shortlist",
+      "values": {
+        "Work": "Compare candidate stacks against project requirements and produce a reasoned fit shortlist",
+        "Proposed owner": "Steward (requirements-fit shortlist); Clockwork (technical validation and final selection)",
+        "Boundary": "Steward compares candidates against project requirements and records a reasoned shortlist. Clockwork validates technical feasibility, owns architecture, and records the final stack in the TRD. Applicable specialists review their domains."
+      }
+    },
+    {
+      "row_id": "review_architecture_technical_feasibility_interoperability_boundaries_and_migration_implications",
+      "values": {
+        "Work": "Review architecture, technical feasibility, interoperability, boundaries, and migration implications",
+        "Proposed owner": "Clockwork",
+        "Boundary": "Validates technical fit and architecture; does not replace requirements ownership"
+      }
+    },
+    {
+      "row_id": "review_legal_regulatory_privacy_ip_licensing_provider_terms_and_applicable_compliance_concerns",
+      "values": {
+        "Work": "Review legal, regulatory, privacy, IP, licensing, provider terms, and applicable compliance concerns",
+        "Proposed owner": "Governor, when triggered",
+        "Boundary": "Reviews governance risks of candidates; does not score general product or engineering fit"
+      }
+    },
+    {
+      "row_id": "review_security_controls_and_threat_boundaries",
+      "values": {
+        "Work": "Review security controls and threat boundaries",
+        "Proposed owner": "Cipher",
+        "Boundary": "Technical security review; Governor retains compliance and legal-governance scope"
+      }
+    },
+    {
+      "row_id": "review_database_model_schema_migration_and_persistence_mechanics",
+      "values": {
+        "Work": "Review database model, schema, migration, and persistence mechanics",
+        "Proposed owner": "Chronicler",
+        "Boundary": "Joins when data storage or migration decisions are material"
+      }
+    },
+    {
+      "row_id": "review_interaction_design_and_accessibility",
+      "values": {
+        "Work": "Review interaction design and accessibility",
+        "Proposed owner": "Cloak",
+        "Boundary": "Joins when the stack choice constrains the user interface or accessible behavior"
+      }
+    },
+    {
+      "row_id": "define_validation_evidence_and_acceptance_checks",
+      "values": {
+        "Work": "Define validation evidence and acceptance checks",
+        "Proposed owner": "Overseer",
+        "Boundary": "Confirms the chosen direction can be validated at the project's risk level"
+      }
+    },
+    {
+      "row_id": "route_and_sequence_the_specialists",
+      "values": {
+        "Work": "Route and sequence the specialists",
+        "Proposed owner": "Conductor",
+        "Boundary": "Selects the smallest effective specialist group"
+      }
+    }
+  ],
+  "project_intake": [
+    {
+      "row_id": "project_type_and_delivery_surface",
+      "values": {
+        "Intake field": "Project type and delivery surface",
+        "Examples": "Mobile app, web app, browser extension, IDE plugin, API service, local tool, data platform"
+      }
+    },
+    {
+      "row_id": "purpose_and_target_users",
+      "values": {
+        "Intake field": "Purpose and target users",
+        "Examples": "User job, primary workflow, user capability and accessibility needs"
+      }
+    },
+    {
+      "row_id": "required_features_and_acceptance_criteria",
+      "values": {
+        "Intake field": "Required features and acceptance criteria",
+        "Examples": "Offline use, collaboration, search, payments, analytics, extension host integration"
+      }
+    },
+    {
+      "row_id": "existing_systems_and_stack",
+      "values": {
+        "Intake field": "Existing systems and stack",
+        "Examples": "Current language, repository, deployment, identity, API contracts, data stores"
+      }
+    },
+    {
+      "row_id": "data_and_trust_boundaries",
+      "values": {
+        "Intake field": "Data and trust boundaries",
+        "Examples": "Data types, sensitivity, ownership, retention, sharing, jurisdiction, client or server authority"
+      }
+    },
+    {
+      "row_id": "deployment_and_connectivity",
+      "values": {
+        "Intake field": "Deployment and connectivity",
+        "Examples": "Local only, browser hosted, app store, managed cloud, self-hosted, offline-first"
+      }
+    },
+    {
+      "row_id": "usage_and_capacity_assumptions",
+      "values": {
+        "Intake field": "Usage and capacity assumptions",
+        "Examples": "User count, requests, data size, concurrency, latency targets, growth; ranges or unknown are acceptable"
+      }
+    },
+    {
+      "row_id": "cost_envelope",
+      "values": {
+        "Intake field": "Cost envelope",
+        "Examples": "Build budget, recurring service budget, support and maintenance capacity"
+      }
+    },
+    {
+      "row_id": "team_capability",
+      "values": {
+        "Intake field": "Team capability",
+        "Examples": "Languages and platforms known, available devices, release and operations capability"
+      }
+    },
+    {
+      "row_id": "lifecycle",
+      "values": {
+        "Intake field": "Lifecycle",
+        "Examples": "Prototype, family or internal trial, public launch, long-term production, maintenance"
+      }
+    },
+    {
+      "row_id": "constraints",
+      "values": {
+        "Intake field": "Constraints",
+        "Examples": "Required platforms, procurement rules, existing contracts, vendor restrictions, licensing or compliance obligations"
+      }
+    }
+  ],
+  "stack_layers": [
+    {
+      "row_id": "web_foundation",
+      "values": {
+        "Layer": "Web foundation",
+        "What it does": "Gives browser content structure, presentation, and behavior",
+        "Examples": "HTML, CSS, JavaScript"
+      }
+    },
+    {
+      "row_id": "programming_language",
+      "values": {
+        "Layer": "Programming language",
+        "What it does": "Expresses application logic and data types",
+        "Examples": "JavaScript, TypeScript, Python, Java, C#, Go, Rust, PHP, Ruby, Swift, Dart"
+      }
+    },
+    {
+      "row_id": "runtime_and_platform",
+      "values": {
+        "Layer": "Runtime and platform",
+        "What it does": "Executes code and provides platform APIs",
+        "Examples": "Browser, Node.js, JVM, .NET, operating system, Flutter engine"
+      }
+    },
+    {
+      "row_id": "framework_or_library",
+      "values": {
+        "Layer": "Framework or library",
+        "What it does": "Provides application structure and reusable behavior",
+        "Examples": "React, Angular, Vue, SvelteKit, FastAPI, Django, Spring Boot, ASP.NET Core, Laravel"
+      }
+    },
+    {
+      "row_id": "build_and_package_tools",
+      "values": {
+        "Layer": "Build and package tools",
+        "What it does": "Check, transform, bundle, test, and package code",
+        "Examples": "TypeScript compiler, Vite, framework CLI, Gradle, Maven, NuGet, Composer"
+      }
+    },
+    {
+      "row_id": "data_and_external_services",
+      "values": {
+        "Layer": "Data and external services",
+        "What it does": "Persist, retrieve, or process application data",
+        "Examples": "PostgreSQL, SQLite, object storage, identity service, external API"
+      }
+    },
+    {
+      "row_id": "delivery_and_operations",
+      "values": {
+        "Layer": "Delivery and operations",
+        "What it does": "Build, host, observe, update, and recover the product",
+        "Examples": "Static host, app store, serverless runtime, container platform, CI/CD"
+      }
+    }
+  ],
+  "assessment_labels": {
+    "requirement_gate": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN"
+    ],
+    "fit": [
+      "STRONG",
+      "CONDITIONAL",
+      "WEAK",
+      "NOT_ASSESSED"
+    ],
+    "complexity": [
+      "LOW",
+      "MODERATE",
+      "HIGH"
+    ],
+    "dependency_burden": [
+      "LOW",
+      "MODERATE",
+      "HIGH"
+    ],
+    "evidence_confidence": [
+      "CURRENT_PRIMARY_DOCUMENTATION",
+      "TARGET_REPOSITORY_OR_PROTOTYPE",
+      "REASONED_ESTIMATE",
+      "UNKNOWN"
+    ],
+    "cost_record_fields": [
+      "estimate",
+      "currency",
+      "region",
+      "units",
+      "workload_assumptions",
+      "source_url",
+      "verified_on"
+    ]
+  },
+  "comparison_dimensions": [
+    {
+      "row_id": "requirements_fit",
+      "values": {
+        "Dimension": "Requirements fit",
+        "Questions to check": "Does it meet required user workflows and acceptance criteria without unnecessary features?",
+        "Primary review": "Steward"
+      }
+    },
+    {
+      "row_id": "platform_fit",
+      "values": {
+        "Dimension": "Platform fit",
+        "Questions to check": "Does it support target devices, browsers, operating systems, app stores, or plugin hosts?",
+        "Primary review": "Steward with Cloak or Clockwork as needed"
+      }
+    },
+    {
+      "row_id": "interoperability",
+      "values": {
+        "Dimension": "Interoperability",
+        "Questions to check": "Does it integrate with existing APIs, identity, data formats, tools, and release workflows? Are adapters or protocol translations needed?",
+        "Primary review": "Clockwork"
+      }
+    },
+    {
+      "row_id": "architecture_and_structure",
+      "values": {
+        "Dimension": "Architecture and structure",
+        "Questions to check": "Can modules, components, services, and data ownership remain clear? What coupling or migration pressure does it create?",
+        "Primary review": "Clockwork"
+      }
+    },
+    {
+      "row_id": "oop_and_solid_fit",
+      "values": {
+        "Dimension": "OOP and SOLID fit",
+        "Questions to check": "If the project uses OOP, can responsibilities and dependencies remain cohesive and replaceable? For other paradigms, assess equivalent modularity, cohesion, and coupling.",
+        "Primary review": "Clockwork"
+      }
+    },
+    {
+      "row_id": "security_and_privacy",
+      "values": {
+        "Dimension": "Security and privacy",
+        "Questions to check": "What data crosses the client, server, provider, extension, and storage boundaries? What permissions, secrets, attack surface, and data-retention issues appear?",
+        "Primary review": "Cipher; Governor for governance obligations"
+      }
+    },
+    {
+      "row_id": "data_fit",
+      "values": {
+        "Dimension": "Data fit",
+        "Questions to check": "Does the persistence model support relationships, transactions, consistency, search, sync, backup, retention, and migration needs?",
+        "Primary review": "Chronicler"
+      }
+    },
+    {
+      "row_id": "scale_and_performance",
+      "values": {
+        "Dimension": "Scale and performance",
+        "Questions to check": "Does it match expected request volume, concurrency, data growth, latency, and workload shape? What hard limits apply?",
+        "Primary review": "Steward supplies workload basis; Clockwork reviews feasibility"
+      }
+    },
+    {
+      "row_id": "reliability_and_recovery",
+      "values": {
+        "Dimension": "Reliability and recovery",
+        "Questions to check": "How are failures, retries, offline use, backups, restore, partial outages, and data conflicts handled?",
+        "Primary review": "Clockwork, Chronicler, Overseer as applicable"
+      }
+    },
+    {
+      "row_id": "total_cost_of_ownership",
+      "values": {
+        "Dimension": "Total cost of ownership",
+        "Questions to check": "What costs arise from development, hosting, API calls, storage, egress, licenses, operations, migration, and maintenance?",
+        "Primary review": "Steward; Governor for licensing and terms"
+      }
+    },
+    {
+      "row_id": "complexity_and_team_fit",
+      "values": {
+        "Dimension": "Complexity and team fit",
+        "Questions to check": "Can the team build, debug, secure, test, deploy, and maintain it with available skills and time?",
+        "Primary review": "Steward and Clockwork"
+      }
+    },
+    {
+      "row_id": "dependency_and_supply_chain_burden",
+      "values": {
+        "Dimension": "Dependency and supply-chain burden",
+        "Questions to check": "Which runtime, build, native, managed-service, and transitive dependencies are required? How are they pinned, updated, audited, and replaced?",
+        "Primary review": "Clockwork; Governor for license or provider review"
+      }
+    },
+    {
+      "row_id": "deployment_and_operations",
+      "values": {
+        "Dimension": "Deployment and operations",
+        "Questions to check": "What build, hosting, environment, observability, update, incident, and support work is needed?",
+        "Primary review": "Clockwork and Overseer"
+      }
+    },
+    {
+      "row_id": "accessibility_and_ux",
+      "values": {
+        "Dimension": "Accessibility and UX",
+        "Questions to check": "Does it preserve keyboard, screen-reader, zoom, contrast, reduced-motion, touch, and platform accessibility needs?",
+        "Primary review": "Cloak"
+      }
+    },
+    {
+      "row_id": "testing_and_observability",
+      "values": {
+        "Dimension": "Testing and observability",
+        "Questions to check": "Can the important behavior be tested? Are logs, metrics, traces, errors, and user-visible recovery available at an appropriate cost?",
+        "Primary review": "Overseer and Clockwork"
+      }
+    },
+    {
+      "row_id": "portability_and_exit",
+      "values": {
+        "Dimension": "Portability and exit",
+        "Questions to check": "Can data, code, and users move to another provider or runtime? What migration cost and vendor lock-in are introduced?",
+        "Primary review": "Steward and Clockwork"
+      }
+    },
+    {
+      "row_id": "maturity_and_lifecycle",
+      "values": {
+        "Dimension": "Maturity and lifecycle",
+        "Questions to check": "Is the technology maintained, documented, supported for the target platforms, and compatible with the expected project lifetime?",
+        "Primary review": "Clockwork; Governor if terms or policy apply"
+      }
+    },
+    {
+      "row_id": "standards_and_compliance",
+      "values": {
+        "Dimension": "Standards and compliance",
+        "Questions to check": "Which standards or provider requirements apply to this project, and which are optional?",
+        "Primary review": "Governor for legal/compliance; relevant specialist for technical requirements"
+      }
+    }
+  ],
+  "matrices": [
+    {
+      "matrix_id": "programming_languages",
+      "title": "5.1 Programming-language comparison",
+      "columns": [
+        "Language or family",
+        "Common role",
+        "Strongest fit",
+        "Advantages",
+        "Costs and constraints to check"
+      ],
+      "rows": [
+        {
+          "row_id": "html_and_css",
+          "values": {
+            "Language or family": "HTML and CSS",
+            "Common role": "Browser UI foundation",
+            "Strongest fit": "Any web interface",
+            "Advantages": "Native browser support; semantic structure and visual presentation can be kept separate; no framework is required",
+            "Costs and constraints to check": "CSS conventions can drift; accessibility depends on semantic markup and correct interaction design; larger projects may need tokens and build tooling"
+          }
+        },
+        {
+          "row_id": "javascript",
+          "values": {
+            "Language or family": "JavaScript",
+            "Common role": "Browser and server application logic",
+            "Strongest fit": "Interactive web apps, browser extensions, Node.js APIs",
+            "Advantages": "Runs in browsers; one language can be used across frontend and backend; broad web tooling",
+            "Costs and constraints to check": "Dynamic typing can leave more errors to tests and runtime checks; package and build choices need control"
+          }
+        },
+        {
+          "row_id": "typescript",
+          "values": {
+            "Language or family": "TypeScript",
+            "Common role": "Typed frontend and backend JavaScript",
+            "Strongest fit": "Apps with multiple modules, teams, or shared API contracts",
+            "Advantages": "Static checks and editor tooling; can share types and conventions across web and Node.js code",
+            "Costs and constraints to check": "Adds compiler and type-definition dependencies; types are not runtime validation; generated output still runs as JavaScript"
+          }
+        },
+        {
+          "row_id": "python",
+          "values": {
+            "Language or family": "Python",
+            "Common role": "APIs, web apps, automation, data and AI work",
+            "Strongest fit": "Projects where readable server code and its library ecosystem matter",
+            "Advantages": "Fast development flow; strong data and automation libraries; supports API-first or integrated frameworks",
+            "Costs and constraints to check": "Runtime and package environment must be managed; CPU-heavy or high-concurrency workloads need workload-specific design and measurement"
+          }
+        },
+        {
+          "row_id": "java",
+          "values": {
+            "Language or family": "Java",
+            "Common role": "Backend services and JVM applications",
+            "Strongest fit": "Long-lived services with established JVM skills or libraries",
+            "Advantages": "Mature tooling and libraries; static typing; widely used framework options",
+            "Costs and constraints to check": "JVM and build-tool setup add operational weight; code and project structure can feel more involved for small tools"
+          }
+        },
+        {
+          "row_id": "kotlin",
+          "values": {
+            "Language or family": "Kotlin",
+            "Common role": "Android apps and JVM backend services",
+            "Strongest fit": "Android-first work, or backend teams that already use JVM tooling",
+            "Advantages": "Android support; can interoperate with Java libraries on the JVM; concise typed code",
+            "Costs and constraints to check": "Android/JVM toolchains and framework choices remain dependencies; smaller team familiarity can raise maintenance cost"
+          }
+        },
+        {
+          "row_id": "c",
+          "values": {
+            "Language or family": "C#",
+            "Common role": "Backend APIs, enterprise apps, and Windows software",
+            "Strongest fit": "Projects that benefit from .NET tooling, libraries, or Microsoft platform integration",
+            "Advantages": "Strong type system and tooling; ASP.NET Core supports web APIs; .NET supports multiple operating systems",
+            "Costs and constraints to check": "Requires .NET SDK/runtime and ecosystem knowledge; deployment, package, and identity choices still need separate assessment"
+          }
+        },
+        {
+          "row_id": "go",
+          "values": {
+            "Language or family": "Go",
+            "Common role": "APIs, network services, and command-line tools",
+            "Strongest fit": "Services where a compiled, straightforward runtime and concurrency support fit the workload",
+            "Advantages": "Static typing; standard library covers common server needs; builds can be shipped as compiled programs",
+            "Costs and constraints to check": "Less framework-imposed structure means teams must define their own boundaries; fewer traditional class-based OOP conventions"
+          }
+        },
+        {
+          "row_id": "rust",
+          "values": {
+            "Language or family": "Rust",
+            "Common role": "Systems, embedded, and performance-sensitive components",
+            "Strongest fit": "Memory-sensitive or low-level work where stronger control justifies added learning cost",
+            "Advantages": "Strong compile-time safety guarantees and control over system resources",
+            "Costs and constraints to check": "Steeper learning curve and longer compile cycles; often unnecessary complexity for ordinary CRUD products"
+          }
+        },
+        {
+          "row_id": "php",
+          "values": {
+            "Language or family": "PHP",
+            "Common role": "Server-rendered web apps and APIs",
+            "Strongest fit": "Web projects with PHP hosting or Laravel experience",
+            "Advantages": "Mature web ecosystem; Laravel can provide an integrated full-stack path or API backend",
+            "Costs and constraints to check": "PHP runtime and Composer dependencies need upkeep; client-side interaction may still require JavaScript"
+          }
+        },
+        {
+          "row_id": "ruby",
+          "values": {
+            "Language or family": "Ruby",
+            "Common role": "Server-rendered web apps and APIs",
+            "Strongest fit": "Product workflows that fit Rails conventions and the team's Ruby experience",
+            "Advantages": "Rails offers an integrated, convention-led application structure",
+            "Costs and constraints to check": "Rails conventions and Ruby runtime add learning and upgrade work; use existing team capability as a major fit factor"
+          }
+        },
+        {
+          "row_id": "swift",
+          "values": {
+            "Language or family": "Swift",
+            "Common role": "Native Apple apps",
+            "Strongest fit": "iOS, iPadOS, macOS, or other Apple-platform software",
+            "Advantages": "Direct access to Apple platform APIs and native UI tools",
+            "Costs and constraints to check": "Apple toolchain and platform focus; separate Android or web clients need another implementation or architecture"
+          }
+        },
+        {
+          "row_id": "dart",
+          "values": {
+            "Language or family": "Dart",
+            "Common role": "Flutter client apps",
+            "Strongest fit": "Shared UI across mobile and selected desktop or web targets",
+            "Advantages": "One language and Flutter UI model can cover several client platforms",
+            "Costs and constraints to check": "Requires Flutter SDK and platform build tooling; framework-specific skills and plugin compatibility matter"
+          }
+        },
+        {
+          "row_id": "sql",
+          "values": {
+            "Language or family": "SQL",
+            "Common role": "Relational data queries and schema",
+            "Strongest fit": "Applications using a relational database",
+            "Advantages": "Expresses queries, constraints, and data changes close to the data model",
+            "Costs and constraints to check": "SQL dialects and database features vary; it complements an application language rather than replacing one"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "frontend_stacks",
+      "title": "5.2 Frontend language and stack comparison",
+      "columns": [
+        "Frontend stack",
+        "Strongest fit",
+        "Advantages",
+        "Costs and dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "html_css_javascript_with_vite_only_if_useful",
+          "values": {
+            "Frontend stack": "HTML + CSS + JavaScript, with Vite only if useful",
+            "Strongest fit": "Static sites, small interactive tools, and browser-first products",
+            "Advantages": "Few moving parts; browser-native; direct control over semantics and styling",
+            "Costs and dependencies": "Component conventions, routing, and state need to be designed if the product grows; Vite adds a build step when used",
+            "Relative burden": "Low to Moderate"
+          }
+        },
+        {
+          "row_id": "typescript_react_vite",
+          "values": {
+            "Frontend stack": "TypeScript + React + Vite",
+            "Strongest fit": "Interactive single-page web apps",
+            "Advantages": "Component model and broad ecosystem; can keep browser code separate from backend; TypeScript can improve cross-module contracts",
+            "Costs and dependencies": "Team must choose routing, state, forms, and data-fetching libraries as needed; client code cannot protect secrets",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "typescript_react_next_js",
+          "values": {
+            "Frontend stack": "TypeScript + React + Next.js",
+            "Strongest fit": "Web products that need static pages, server rendering, or server-side application features",
+            "Advantages": "Combines React UI with routing and multiple rendering/deployment patterns",
+            "Costs and dependencies": "Server/client boundaries, caching, framework conventions, and hosting need careful handling; avoid server features if the app does not need them",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "typescript_vue_vite",
+          "values": {
+            "Frontend stack": "TypeScript + Vue + Vite",
+            "Strongest fit": "Component-based single-page apps with a browser-only delivery model",
+            "Advantages": "Vue components and tooling can provide a clear UI structure without requiring a server framework",
+            "Costs and dependencies": "Routing, state, API integration, and component choices still need project-level decisions",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "typescript_vue_nuxt",
+          "values": {
+            "Frontend stack": "TypeScript + Vue + Nuxt",
+            "Strongest fit": "Vue apps that need server rendering, static generation, or integrated server routes",
+            "Advantages": "Vue UI with a framework for rendering and application routing",
+            "Costs and dependencies": "Adds runtime and framework conventions; hosting and server features affect security and cost",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "typescript_svelte_vite",
+          "values": {
+            "Frontend stack": "TypeScript + Svelte + Vite",
+            "Strongest fit": "Component-based web apps where a compact framework setup fits",
+            "Advantages": "Svelte component model can reduce framework boilerplate for some teams",
+            "Costs and dependencies": "Smaller ecosystem than some alternatives in particular areas; team must verify needed libraries and support",
+            "Relative burden": "Low to Moderate"
+          }
+        },
+        {
+          "row_id": "typescript_sveltekit",
+          "values": {
+            "Frontend stack": "TypeScript + SvelteKit",
+            "Strongest fit": "Svelte apps needing routing, static generation, server rendering, or server endpoints",
+            "Advantages": "One framework can handle client and server-rendered routes",
+            "Costs and dependencies": "Server data access and client code must be separated; deployment adapter and runtime support are additional dependencies",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "typescript_angular",
+          "values": {
+            "Frontend stack": "TypeScript + Angular",
+            "Strongest fit": "Larger web apps where a consistent, opinionated platform helps multiple contributors",
+            "Advantages": "Includes integrated patterns and tooling for routing, forms, dependency injection, and application structure",
+            "Costs and dependencies": "More framework concepts and build tooling; can be excessive for a small static or low-interaction project",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "typescript_react_native_with_expo_or_native_tooling",
+          "values": {
+            "Frontend stack": "TypeScript + React Native, with Expo or native tooling",
+            "Strongest fit": "Cross-platform mobile apps that can share UI and business logic",
+            "Advantages": "Web-development skills and TypeScript can carry across client and API work; platform APIs are available through native modules",
+            "Costs and dependencies": "Native build and store work remain; library compatibility and platform-specific behavior need testing",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "dart_flutter",
+          "values": {
+            "Frontend stack": "Dart + Flutter",
+            "Strongest fit": "Mobile apps that need a shared custom UI across target mobile platforms",
+            "Advantages": "One UI codebase can cover multiple targets; Flutter includes its own widget and rendering approach",
+            "Costs and dependencies": "Flutter SDK, native build tools, plugins, and platform-specific accessibility review; web delivery may not suit every browser product",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "swift_swiftui",
+          "values": {
+            "Frontend stack": "Swift + SwiftUI",
+            "Strongest fit": "Native Apple client apps",
+            "Advantages": "Direct access to Apple UI and platform capabilities",
+            "Costs and dependencies": "Apple-only language and tooling path; Android or browser delivery requires separate client work",
+            "Relative burden": "Moderate for one platform; High across platforms"
+          }
+        },
+        {
+          "row_id": "kotlin_jetpack_compose",
+          "values": {
+            "Frontend stack": "Kotlin + Jetpack Compose",
+            "Strongest fit": "Native Android client apps",
+            "Advantages": "Android-native APIs, UI, and development tooling",
+            "Costs and dependencies": "Android-specific implementation; other platforms need another client or a deliberate shared-code approach",
+            "Relative burden": "Moderate for Android; High across platforms"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "backend_stacks",
+      "title": "5.3 Backend language and stack comparison",
+      "columns": [
+        "Backend stack",
+        "Strongest fit",
+        "Advantages",
+        "Costs and dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "node_js_typescript_fastify_or_nestjs",
+          "values": {
+            "Backend stack": "Node.js + TypeScript + Fastify or NestJS",
+            "Strongest fit": "Web APIs where sharing JavaScript/TypeScript skills across client and server is useful",
+            "Advantages": "Shared language and tooling; Fastify can suit a lean API, while NestJS supplies more structure",
+            "Costs and dependencies": "Node runtime, npm dependencies, validation, authentication, migrations, and deployment still need explicit choices; do not trust client-provided types",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "python_fastapi",
+          "values": {
+            "Backend stack": "Python + FastAPI",
+            "Strongest fit": "JSON APIs, ML/data integration, and services that benefit from typed request models",
+            "Advantages": "Python ecosystem; API schemas and interactive API documentation can be generated from endpoint definitions",
+            "Costs and dependencies": "Package/runtime management; auth, ORM, background work, and admin features may need separate packages or services",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "python_django",
+          "values": {
+            "Backend stack": "Python + Django",
+            "Strongest fit": "Database-backed web apps with common account, admin, form, and content workflows",
+            "Advantages": "Integrated framework and established project conventions can reduce glue code",
+            "Costs and dependencies": "Larger framework surface and ORM conventions; unnecessary weight for a small standalone API or static product",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "java_or_kotlin_spring_boot",
+          "values": {
+            "Backend stack": "Java or Kotlin + Spring Boot",
+            "Strongest fit": "Long-lived APIs and services with JVM skills, libraries, or organizational support",
+            "Advantages": "Broad server ecosystem and established modular application patterns",
+            "Costs and dependencies": "JVM, build tooling, configuration, and dependency upgrades add operational work; smaller applications may not need the framework surface",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "c_asp_net_core",
+          "values": {
+            "Backend stack": "C# + ASP.NET Core",
+            "Strongest fit": "APIs, enterprise services, and products already using .NET",
+            "Advantages": "Mature API tooling, strong typing, and support for multiple operating systems",
+            "Costs and dependencies": ".NET runtime and ecosystem knowledge; identity, database, hosting, and observability remain additional selections",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "go_standard_net_http_or_a_focused_router",
+          "values": {
+            "Backend stack": "Go + standard `net/http` or a focused router",
+            "Strongest fit": "Network services and APIs where a compiled, relatively lean service fits",
+            "Advantages": "Standard library supports HTTP services; compiled deployment and concurrency model suit service workloads",
+            "Costs and dependencies": "Teams must deliberately define application, validation, persistence, and error-handling structure; fewer batteries-included conventions",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "rust_axum_or_actix_web",
+          "values": {
+            "Backend stack": "Rust + Axum or Actix Web",
+            "Strongest fit": "Backend components where low-level control or resource behavior is a confirmed requirement",
+            "Advantages": "Compile-time safety and native performance can be useful for selected service boundaries",
+            "Costs and dependencies": "Steeper hiring and learning burden; compile and implementation effort may not pay off for routine data-entry APIs",
+            "Relative burden": "High"
+          }
+        },
+        {
+          "row_id": "php_laravel",
+          "values": {
+            "Backend stack": "PHP + Laravel",
+            "Strongest fit": "Database-backed web apps or APIs where PHP/Laravel experience is available",
+            "Advantages": "Integrated framework covers common web workflows and can render the UI or serve another frontend",
+            "Costs and dependencies": "PHP runtime, Composer packages, database, queues, and hosting require maintenance; framework release compatibility must be checked",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "ruby_rails",
+          "values": {
+            "Backend stack": "Ruby + Rails",
+            "Strongest fit": "Product apps with conventional data workflows and a team comfortable with Rails",
+            "Advantages": "Integrated conventions cover routing, models, persistence, and server-rendered web flows",
+            "Costs and dependencies": "Rails conventions and framework upgrades create ongoing learning and maintenance work; use measured team fit",
+            "Relative burden": "Moderate"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "end_to_end_patterns",
+      "title": "5.4 Common end-to-end stack patterns",
+      "columns": [
+        "Pattern",
+        "Frontend",
+        "Backend and data",
+        "Interoperability and tradeoffs",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "local_first_web_tool",
+          "values": {
+            "Pattern": "Local-first web tool",
+            "Frontend": "HTML/CSS/JavaScript or TypeScript + static build",
+            "Backend and data": "Browser storage; no custom API",
+            "Interoperability and tradeoffs": "Simplest deployment; no server-owned accounts or automatic multi-device sync; cache and local data privacy still matter",
+            "Relative burden": "Low"
+          }
+        },
+        {
+          "row_id": "typescript_web_app_typescript_api",
+          "values": {
+            "Pattern": "TypeScript web app + TypeScript API",
+            "Frontend": "React/Vite or another TypeScript client",
+            "Backend and data": "Node.js API + PostgreSQL",
+            "Interoperability and tradeoffs": "One primary application language; client and server remain separate security boundaries and need an API contract",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "web_client_python_api",
+          "values": {
+            "Pattern": "Web client + Python API",
+            "Frontend": "React, Vue, Angular, or Svelte client",
+            "Backend and data": "FastAPI or Django + PostgreSQL",
+            "Interoperability and tradeoffs": "Language choice can match data or backend skills; HTTP/JSON or OpenAPI defines a clear cross-language boundary",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "integrated_server_rendered_app",
+          "values": {
+            "Pattern": "Integrated server-rendered app",
+            "Frontend": "Django templates, Rails, or Laravel with HTML and optional JavaScript",
+            "Backend and data": "Framework routes, server logic, ORM, and relational database in one deployable app",
+            "Interoperability and tradeoffs": "Fewer separate services and coordinated releases; framework conventions shape the codebase; a separate SPA may be unnecessary",
+            "Relative burden": "Low to Moderate initially"
+          }
+        },
+        {
+          "row_id": "native_mobile_client_api",
+          "values": {
+            "Pattern": "Native mobile client + API",
+            "Frontend": "Flutter/Dart, React Native/TypeScript, Swift, or Kotlin",
+            "Backend and data": "API in a suitable backend language + managed or self-operated database",
+            "Interoperability and tradeoffs": "API contract and auth need to support mobile release lifecycles; native tooling, offline sync, and multiple client platforms affect cost",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "enterprise_oriented_multi_team_app",
+          "values": {
+            "Pattern": "Enterprise-oriented multi-team app",
+            "Frontend": "Angular/TypeScript or another team-supported client",
+            "Backend and data": "ASP.NET Core, Spring Boot, or another supported API + relational database",
+            "Interoperability and tradeoffs": "Clear contracts and security, release, and ownership boundaries can help larger teams; governance and operations costs are higher",
+            "Relative burden": "High"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "application_clients",
+      "title": "5.5 Application client options",
+      "columns": [
+        "Option",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "responsive_web_app_or_pwa",
+          "values": {
+            "Option": "Responsive web app or PWA",
+            "Strongest fit": "One browser-first product that should also be installable or work offline",
+            "Advantages": "One web codebase; direct URL distribution; progressive enhancement; service workers and local storage can support offline flows",
+            "Disadvantages and risks": "Browser and OS capabilities differ; caching and sync require careful conflict and freshness design; not every native capability is equally available",
+            "Typical dependencies": "HTML/CSS/JS, web build tool, manifest and service worker for PWA, browser storage",
+            "Relative burden": "Low to Moderate"
+          }
+        },
+        {
+          "row_id": "cross_platform_mobile_such_as_flutter_or_react_native",
+          "values": {
+            "Option": "Cross-platform mobile, such as Flutter or React Native",
+            "Strongest fit": "Mobile apps for both major mobile platforms with substantial shared UI and logic",
+            "Advantages": "Shared code can reduce duplicated feature work; platform APIs can be reached through framework or native plugins",
+            "Disadvantages and risks": "Native build toolchains remain necessary; plugins and bridge code add dependencies; platform-specific behavior still needs testing",
+            "Typical dependencies": "Framework SDK, package ecosystem, Android and iOS build tools, platform plugins",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "native_mobile",
+          "values": {
+            "Option": "Native mobile",
+            "Strongest fit": "Platform-specific performance, accessibility, OS integration, or hardware behavior is central",
+            "Advantages": "Direct access to platform APIs and platform conventions; fewer cross-platform abstraction gaps",
+            "Disadvantages and risks": "Separate platform implementations or specialist skills may be needed; duplicated work and release coordination can raise cost",
+            "Typical dependencies": "Platform SDKs, device simulators, app signing and store process",
+            "Relative burden": "High for multiple platforms"
+          }
+        },
+        {
+          "row_id": "desktop_webview_shell_such_as_tauri_or_electron",
+          "values": {
+            "Option": "Desktop webview shell, such as Tauri or Electron",
+            "Strongest fit": "Existing web UI needs desktop packaging, local files, or host integration",
+            "Advantages": "Reuse of web skills and UI; desktop lifecycle and APIs can be exposed through a native shell",
+            "Disadvantages and risks": "Adds a privileged desktop boundary and packaging/update work; Tauri adds a Rust core and system WebView considerations; Electron embeds Chromium and Node.js and needs disciplined process isolation",
+            "Typical dependencies": "Web build, desktop framework, native packaging toolchain, signing and update path",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "native_desktop",
+          "values": {
+            "Option": "Native desktop",
+            "Strongest fit": "Strong OS-level integration, accessibility, performance, or platform-specific UX",
+            "Advantages": "Direct fit for OS APIs and platform conventions",
+            "Disadvantages and risks": "Separate implementations may be needed across Windows, macOS, and Linux; higher specialist and maintenance cost",
+            "Typical dependencies": "Per-platform SDKs and distribution/signing systems",
+            "Relative burden": "High across platforms"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "web_architecture",
+      "title": "5.6 Web application architecture",
+      "columns": [
+        "Option",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "static_or_multi_page_web_app",
+          "values": {
+            "Option": "Static or multi-page web app",
+            "Strongest fit": "Content, tools, local workflows, or an app that can run without a request-time server",
+            "Advantages": "Simple deployment; static files can use inexpensive CDN-style hosting; small operational surface; Vite can build static output",
+            "Disadvantages and risks": "No server authority for secrets or protected writes; collaboration, account data, and cross-device sync need additional services",
+            "Typical dependencies": "HTML/CSS/JS and optionally a build tool such as Vite",
+            "Relative burden": "Low"
+          }
+        },
+        {
+          "row_id": "single_page_app_with_a_ui_framework",
+          "values": {
+            "Option": "Single-page app with a UI framework",
+            "Strongest fit": "Highly interactive client-side workflows and stateful screens",
+            "Advantages": "Component reuse; client-side navigation and state; broad ecosystem",
+            "Disadvantages and risks": "Browser must load and execute client code; API and auth boundaries become important; framework and UI dependencies grow",
+            "Typical dependencies": "React, Vue, Svelte, or another framework; build tool; state and routing libraries as needed",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "server_rendered_or_hybrid_full_stack_framework",
+          "values": {
+            "Option": "Server-rendered or hybrid full-stack framework",
+            "Strongest fit": "Public content or route-specific rendering plus authenticated, dynamic behavior",
+            "Advantages": "Can mix static and request-time rendering; server-side capabilities can protect secrets and mediate data access",
+            "Disadvantages and risks": "Runtime hosting, server security, cache invalidation, and framework conventions add operational complexity",
+            "Typical dependencies": "Next.js, Nuxt, SvelteKit, Remix, or another full-stack framework; server runtime and deployment platform",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "pwa_layer_on_a_web_architecture",
+          "values": {
+            "Option": "PWA layer on a web architecture",
+            "Strongest fit": "Installability, limited offline use, and resilient navigation are requirements",
+            "Advantages": "Can reuse web delivery and progressively add install/offline support",
+            "Disadvantages and risks": "Service-worker lifecycle, cache invalidation, storage conflicts, and browser differences need explicit design",
+            "Typical dependencies": "Manifest, service worker, local storage or IndexedDB, testing across target browsers",
+            "Relative burden": "Adds Moderate complexity"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "frontend_styling",
+      "title": "5.7 Front-end styling and component approach",
+      "columns": [
+        "Option",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "project_css_with_tokens_and_components",
+          "values": {
+            "Option": "Project CSS with tokens and components",
+            "Strongest fit": "Existing project has a stable design system or needs precise control",
+            "Advantages": "No mandatory utility framework; semantic component rules can match project naming and theming; can work with a static pipeline",
+            "Disadvantages and risks": "Requires consistent conventions and review to avoid duplicated or drifting styles",
+            "Typical dependencies": "CSS, design tokens, project components; optional bundler",
+            "Relative burden": "Low to Moderate"
+          }
+        },
+        {
+          "row_id": "tailwind_css",
+          "values": {
+            "Option": "Tailwind CSS",
+            "Strongest fit": "Team wants utility classes in markup and a configured, reusable theme",
+            "Advantages": "Responsive and state variants are direct; theme variables can map to design tokens; can replace a CSS authoring approach",
+            "Disadvantages and risks": "Requires a CSS generation/build step; migration must preserve existing themes, component behavior, and accessibility; class-heavy markup may need component abstractions",
+            "Typical dependencies": "Tailwind compiler/build integration and project token mapping",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "component_library_or_design_system",
+          "values": {
+            "Option": "Component library or design system",
+            "Strongest fit": "Common UI patterns need to ship quickly and library fit is strong",
+            "Advantages": "Ready-made components and interaction patterns; can reduce repeated implementation",
+            "Disadvantages and risks": "Adds library and version dependence; design customization may be constrained; accessibility behavior still needs verification",
+            "Typical dependencies": "Library, framework, theme adapter, icons or peer dependencies",
+            "Relative burden": "Moderate"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "plugins_and_extensions",
+      "title": "5.8 Plugin and extension options",
+      "columns": [
+        "Option",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "browser_extension",
+          "values": {
+            "Option": "Browser extension",
+            "Strongest fit": "Add browser actions, page integration, or browser-specific workflows",
+            "Advantages": "Direct browser context and extension APIs; can expose UI where the user works",
+            "Disadvantages and risks": "Host permissions raise security and trust concerns; browser APIs and store policies differ; Manifest V3 service worker behavior affects background work",
+            "Typical dependencies": "WebExtension APIs, manifest, host permissions, browser-specific build and publishing tools",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "ide_extension",
+          "values": {
+            "Option": "IDE extension",
+            "Strongest fit": "Add commands, views, diagnostics, or editor workflows",
+            "Advantages": "Deep access to editor contribution points and development context",
+            "Disadvantages and risks": "Host-specific APIs limit portability; web and desktop extension hosts may differ; packaging and marketplace review add work",
+            "Typical dependencies": "Editor API, TypeScript/JavaScript or supported language, host SDK and packaging",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "mcp_server_or_host_integration",
+          "values": {
+            "Option": "MCP server or host integration",
+            "Strongest fit": "Expose tools or resources to compatible AI clients",
+            "Advantages": "Protocol-based integration can separate a service from a particular UI; can support multiple compatible clients",
+            "Disadvantages and risks": "Client support and protocol capabilities vary; auth, permission scope, data exposure, and long-running work need explicit boundaries",
+            "Typical dependencies": "MCP SDK or protocol implementation, host config, transport and authentication as needed",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "product_defined_plugin_sdk",
+          "values": {
+            "Option": "Product-defined plugin SDK",
+            "Strongest fit": "Third parties or separate teams need supported extension points inside the product",
+            "Advantages": "Clear extension contracts can enable an ecosystem and independent delivery",
+            "Disadvantages and risks": "Requires versioned APIs, isolation, permissions, compatibility, review, docs, and long-term support; high cost if no ecosystem is needed",
+            "Typical dependencies": "Host API, sandbox or process boundary, extension registry, compatibility policy",
+            "Relative burden": "High"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "api_architecture",
+      "title": "5.9 API implementation and hosting patterns",
+      "columns": [
+        "Option",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "backend_as_a_service",
+          "values": {
+            "Option": "Backend-as-a-Service",
+            "Strongest fit": "Small product needs managed authentication, data, storage, or realtime behavior quickly",
+            "Advantages": "Less custom backend code at launch; integrated service capabilities",
+            "Disadvantages and risks": "Provider-shaped APIs and policies can raise migration cost; authorization rules, backups, and data export still need design; usage billing can change with activity",
+            "Typical dependencies": "Managed identity, data, storage, SDKs, provider policies",
+            "Relative burden": "Low to Moderate initially"
+          }
+        },
+        {
+          "row_id": "serverless_or_edge_functions",
+          "values": {
+            "Option": "Serverless or edge functions",
+            "Strongest fit": "Bursty, event-driven, or request workloads that fit platform limits",
+            "Advantages": "No server fleet to patch; automatic scale is available in provider platforms; usage-based cost models may fit variable load",
+            "Disadvantages and risks": "Platform limits and runtime differences; distributed functions complicate debugging, state, and local testing; provider coupling can grow",
+            "Typical dependencies": "Provider runtime, identity/permissions, API gateway or routing, managed data services",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "modular_monolith_api",
+          "values": {
+            "Option": "Modular monolith API",
+            "Strongest fit": "A product needs one authoritative backend with clear modules, transactions, or stable API contracts",
+            "Advantages": "One deployable service can keep related transactions and logic together; clearer boundaries without distributed service overhead",
+            "Disadvantages and risks": "Team owns runtime, patches, deployment, and capacity; poor internal boundaries can become a large coupled codebase",
+            "Typical dependencies": "Server framework, database, auth, hosting, observability, CI/CD",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "distributed_services",
+          "values": {
+            "Option": "Distributed services",
+            "Strongest fit": "Independent deployment, scaling, ownership, or fault isolation is demonstrated as necessary",
+            "Advantages": "Services can be isolated and scaled independently when boundaries are real",
+            "Disadvantages and risks": "Network failures, data consistency, tracing, deployment, and operations become harder; high coordination burden",
+            "Typical dependencies": "Multiple service runtimes, API/event contracts, service discovery or gateway, telemetry, CI/CD",
+            "Relative burden": "High"
+          }
+        },
+        {
+          "row_id": "static_client_with_no_custom_api",
+          "values": {
+            "Option": "Static client with no custom API",
+            "Strongest fit": "Local-first or content-focused product can operate without server-owned user state",
+            "Advantages": "Small runtime and hosting surface; user data can stay on device",
+            "Disadvantages and risks": "No centralized accounts, sync, or trusted server-side business rules; exposed client code cannot hold provider secrets",
+            "Typical dependencies": "Browser/client runtime and local storage",
+            "Relative burden": "Low"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "api_provider_strategy",
+      "title": "5.10 External API provider strategy",
+      "columns": [
+        "Strategy",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "direct_integration_with_one_provider",
+          "values": {
+            "Strategy": "Direct integration with one provider",
+            "Strongest fit": "A single provider meets capability, privacy, latency, and cost requirements",
+            "Advantages": "Few moving parts; direct access to provider features and documentation",
+            "Disadvantages and risks": "Provider outage, quota, pricing, API changes, data terms, and lock-in affect the product directly",
+            "Typical dependencies": "Provider SDK or HTTP client, credentials, retry/timeout policy, contract tests",
+            "Relative burden": "Low to Moderate"
+          }
+        },
+        {
+          "row_id": "internal_provider_adapter",
+          "values": {
+            "Strategy": "Internal provider adapter",
+            "Strongest fit": "A project needs a stable internal interface around one or more provider APIs",
+            "Advantages": "Isolates provider-specific calls; easier to test and change application code",
+            "Disadvantages and risks": "Adapter requires maintenance; provider differences may not fit one common interface; does not by itself remove provider lock-in",
+            "Typical dependencies": "Adapter layer, interface and contract tests, provider client",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "api_gateway_or_multi_provider_router",
+          "values": {
+            "Strategy": "API gateway or multi-provider router",
+            "Strongest fit": "Multiple providers, shared policy, routing, quota management, or centralized observability are actual needs",
+            "Advantages": "Central place for routing, budgets, authentication, and telemetry",
+            "Disadvantages and risks": "Adds cost and another failure boundary; abstraction can hide provider-specific quality and capability differences; gateway data policy must be reviewed",
+            "Typical dependencies": "Gateway service or managed gateway, provider integrations, policy and observability",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "self_hosted_or_local_provider",
+          "values": {
+            "Strategy": "Self-hosted or local provider",
+            "Strongest fit": "Data control, offline capability, custom models, or predictable workload justify operating it",
+            "Advantages": "Greater control of runtime, data flow, and model version; can support offline or isolated deployments",
+            "Disadvantages and risks": "Hardware, patching, capacity, model updates, quality evaluation, uptime, and security become project responsibilities",
+            "Typical dependencies": "Model/runtime, suitable compute, packaging, monitoring, update and rollback process",
+            "Relative burden": "High"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "data_storage",
+      "title": "5.11 Database and storage options",
+      "columns": [
+        "Option",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "sqlite_or_another_embedded_relational_database",
+          "values": {
+            "Option": "SQLite or another embedded relational database",
+            "Strongest fit": "Local-first, offline, single-device, desktop, mobile, or small single-process data",
+            "Advantages": "No database server to operate; transactional SQL in a local file; simple backup and transport model",
+            "Disadvantages and risks": "Multi-device sync and conflict resolution are separate problems; concurrent write and deployment patterns must be checked; migration needs planning",
+            "Typical dependencies": "Embedded database library and backup/export handling",
+            "Relative burden": "Low"
+          }
+        },
+        {
+          "row_id": "managed_postgresql",
+          "values": {
+            "Option": "Managed PostgreSQL",
+            "Strongest fit": "Multi-user relational data, transactions, structured reporting, and evolving query needs",
+            "Advantages": "Mature relational integrity and SQL; strong transactions, indexes, constraints, and extensions",
+            "Disadvantages and risks": "Requires server or managed service, connection management, migrations, backup/restore, and operational cost",
+            "Typical dependencies": "PostgreSQL service, driver, migrations, backup and monitoring",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "document_database",
+          "values": {
+            "Option": "Document database",
+            "Strongest fit": "Data naturally stored and retrieved as document-shaped records; evolving or nested payloads",
+            "Advantages": "Flexible document structures can align with application records; some managed products provide sync or offline behavior",
+            "Disadvantages and risks": "Cross-record relationships and multi-document consistency may require extra design; denormalization and query-specific modeling can create duplication or provider coupling",
+            "Typical dependencies": "Document database SDK/service, indexes, access rules, export and backup",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "key_value_or_in_memory_store_such_as_redis",
+          "values": {
+            "Option": "Key-value or in-memory store such as Redis",
+            "Strongest fit": "Cache, ephemeral state, counters, short-lived coordination, or queue-like workloads",
+            "Advantages": "Fast lookup and specialized data structures; can reduce load on a system of record",
+            "Disadvantages and risks": "Memory and persistence behavior must be understood; should not automatically become the authoritative database; adds another service and failure mode",
+            "Typical dependencies": "Redis server or managed service, client library, eviction and persistence policy",
+            "Relative burden": "Moderate"
+          }
+        },
+        {
+          "row_id": "object_storage",
+          "values": {
+            "Option": "Object storage",
+            "Strongest fit": "Images, videos, exports, backups, and other large binary objects",
+            "Advantages": "Fits large blobs and static assets; can separate file delivery from transactional records",
+            "Disadvantages and risks": "Not a relational database; permissions, signed URLs, lifecycle, egress, and data deletion need separate treatment",
+            "Typical dependencies": "S3-compatible or provider object store, credentials or scoped access, metadata database",
+            "Relative burden": "Low to Moderate"
+          }
+        },
+        {
+          "row_id": "vector_search_such_as_postgresql_with_pgvector_or_a_dedicated_vector_service",
+          "values": {
+            "Option": "Vector search, such as PostgreSQL with pgvector or a dedicated vector service",
+            "Strongest fit": "Semantic retrieval or similarity search is an explicit evaluated feature",
+            "Advantages": "Supports similarity search; pgvector can keep vectors with relational data; a dedicated service may specialize the search workload",
+            "Disadvantages and risks": "Embeddings introduce model and refresh dependencies; approximate search trades recall and speed; another service adds cost and operations",
+            "Typical dependencies": "Embedding model/API, vector index, evaluation dataset, database extension or hosted vector service",
+            "Relative burden": "Moderate to High"
+          }
+        },
+        {
+          "row_id": "graph_time_series_or_search_specialized_database",
+          "values": {
+            "Option": "Graph, time-series, or search-specialized database",
+            "Strongest fit": "Traversals, event timelines, or full-text/search workloads are core and proven by query patterns",
+            "Advantages": "Specialized indexes and query models can suit the dominant workload",
+            "Disadvantages and risks": "Additional data model, skill, hosting, backup, and integration burdens; avoid adding one for a feature that a relational database already handles",
+            "Typical dependencies": "Specialized database and client, ingestion/indexing pipeline, operations",
+            "Relative burden": "High"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "cross_cutting_categories",
+      "title": "6. Cross-cutting categories to extend",
+      "columns": [
+        "Category",
+        "Decision examples"
+      ],
+      "rows": [
+        {
+          "row_id": "hosting_and_deployment",
+          "values": {
+            "Category": "Hosting and deployment",
+            "Decision examples": "Static host, managed app platform, serverless host, containers, virtual machines, self-hosted"
+          }
+        },
+        {
+          "row_id": "identity_and_authorization",
+          "values": {
+            "Category": "Identity and authorization",
+            "Decision examples": "Local-only profiles, managed identity, standards-based identity, custom auth only with a justified need"
+          }
+        },
+        {
+          "row_id": "cache_queue_and_background_work",
+          "values": {
+            "Category": "Cache, queue, and background work",
+            "Decision examples": "No queue, managed queue, broker, scheduled jobs, worker service"
+          }
+        },
+        {
+          "row_id": "build_test_and_packaging",
+          "values": {
+            "Category": "Build, test, and packaging",
+            "Decision examples": "Native compiler, bundler, CI runner, signed packages, browser or app-store packaging"
+          }
+        },
+        {
+          "row_id": "observability_and_support",
+          "values": {
+            "Category": "Observability and support",
+            "Decision examples": "Logs, metrics, traces, crash reports, privacy-conscious analytics, alerting"
+          }
+        },
+        {
+          "row_id": "search_and_indexing",
+          "values": {
+            "Category": "Search and indexing",
+            "Decision examples": "Database-native full text, hosted search, local index, vector search"
+          }
+        },
+        {
+          "row_id": "ai_and_model_runtime",
+          "values": {
+            "Category": "AI and model runtime",
+            "Decision examples": "Direct hosted API, adapter or gateway, local model, hybrid routing"
+          }
+        },
+        {
+          "row_id": "licensing_and_supply_chain",
+          "values": {
+            "Category": "Licensing and supply chain",
+            "Decision examples": "Direct and transitive licenses, vulnerability response, lockfiles, SBOM, update ownership"
+          }
+        }
+      ]
+    }
+  ],
+  "standards_and_engineering_references": [
+    {
+      "topic": "HTTP API contracts",
+      "reference": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "use": "Use when a maintained HTTP API benefits from a language-neutral, machine-readable contract."
+    },
+    {
+      "topic": "Web accessibility",
+      "reference": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "use": "Apply to the relevant web content and UI scope; native and plugin surfaces also require host-platform accessibility guidance."
+    },
+    {
+      "topic": "Application security",
+      "reference": "OWASP ASVS",
+      "url": "https://asvs.owasp.org/",
+      "use": "Use as a risk-appropriate requirements and verification reference for web application security."
+    },
+    {
+      "topic": "Secure development lifecycle",
+      "reference": "NIST SSDF",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "use": "Use as a risk-appropriate secure development reference."
+    },
+    {
+      "topic": "Extension security",
+      "reference": "Chrome extension permission model",
+      "url": "https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions",
+      "use": "Use only when the target product is a Chrome extension; follow the current target host rules."
+    },
+    {
+      "topic": "Database integrity",
+      "reference": "Project-specific transaction, migration, backup, and restore guidance",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "use": "Select controls from the data and recovery requirements; database branding alone does not establish them."
+    },
+    {
+      "topic": "OOP and SOLID",
+      "reference": "Maintainability design checks",
+      "url": "",
+      "use": "Apply when object-oriented design is used; assess equivalent modularity, cohesion, and coupling for other paradigms."
+    },
+    {
+      "topic": "API and plugin lifecycle",
+      "reference": "Versioning and compatibility requirements",
+      "url": "",
+      "use": "Define versioning, compatibility, deprecation, errors, and migration before exposing a contract to independent consumers."
+    }
+  ],
+  "decision_record_fields": [
+    "Project context and exact requirements assessed",
+    "Must-have gates and failed or unknown constraints",
+    "Candidate stacks and fit ratings by dimension",
+    "Advantages, disadvantages, complexity, dependency burden, and cost drivers for each finalist",
+    "Security, privacy, data, accessibility, interoperability, and support implications",
+    "Official sources and verification dates for material claims",
+    "Recommendation and rationale, rejected alternatives, and remaining uncertainty",
+    "Steward fit assessment, Clockwork technical review, and applicable specialist reviews",
+    "Selected architecture and stack recorded in the project TRD or equivalent",
+    "Reassessment triggers"
+  ],
+  "update_policy": {
+    "owner": "Kaos Registry maintainers with Steward and Clockwork review for domain content",
+    "review_trigger": "Material changes to technology support, project patterns, security guidance, hosting terms, or the catalog schema.",
+    "price_and_support_rule": "Do not treat this catalog as current pricing or lifecycle evidence. Recheck official vendor sources for each project assessment.",
+    "compliance_boundary": "Keep voluntary technical guidance separate from legal obligations and provider rules. Apply those records only through their own governed source model."
+  },
+  "references": [
+    {
+      "reference_id": "ref_001",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "MDN: The web standards model",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_002",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "TypeScript: Handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_003",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "React: TypeScript",
+      "url": "https://react.dev/learn/typescript",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_004",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "React: Creating a React app",
+      "url": "https://react.dev/learn/creating-a-react-app",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_005",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Vue: Quick start",
+      "url": "https://vuejs.org/guide/quick-start",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_006",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Angular: Overview",
+      "url": "https://angular.dev/overview",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_007",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "SvelteKit: Introduction",
+      "url": "https://svelte.dev/docs/kit/introduction",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_008",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "NestJS: Documentation",
+      "url": "https://docs.nestjs.com/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_009",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Fastify: Documentation",
+      "url": "https://fastify.dev/docs/latest/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_010",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Node.js: About",
+      "url": "https://nodejs.org/en/about",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_011",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Python: Documentation",
+      "url": "https://docs.python.org/3/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_012",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "FastAPI: Features",
+      "url": "https://fastapi.tiangolo.com/features/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_013",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Django: Overview",
+      "url": "https://www.djangoproject.com/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_014",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Java: Documentation",
+      "url": "https://dev.java/learn/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_015",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Kotlin: Server-side development",
+      "url": "https://kotlinlang.org/docs/server-overview.html",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_016",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "C#: Documentation",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_017",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "ASP.NET Core: Documentation",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_018",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Go: Documentation",
+      "url": "https://go.dev/doc/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_019",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Rust: The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/stable/book/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_020",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Axum: Documentation",
+      "url": "https://docs.rs/axum/latest/axum/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_021",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Actix Web: Documentation",
+      "url": "https://actix.rs/docs/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_022",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "PHP: Documentation",
+      "url": "https://www.php.net/docs.php",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_023",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Laravel: Documentation",
+      "url": "https://laravel.com/docs",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_024",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Ruby: Documentation",
+      "url": "https://www.ruby-lang.org/en/documentation/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_025",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Ruby on Rails: Getting started",
+      "url": "https://guides.rubyonrails.org/getting_started.html",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_026",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Swift: The Swift Programming Language",
+      "url": "https://docs.swift.org/latest/documentation/the-swift-programming-language/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_027",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Dart: Language documentation",
+      "url": "https://dart.dev/language",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_028",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "Flutter: Architectural overview",
+      "url": "https://docs.flutter.dev/resources/architectural-overview",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_029",
+      "area": "Languages, frontends, and backend frameworks",
+      "title": "PostgreSQL: SQL language",
+      "url": "https://www.postgresql.org/docs/current/tutorial-sql.html",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_030",
+      "area": "Application and web",
+      "title": "MDN: What is a progressive web app?",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/What_is_a_progressive_web_app",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_031",
+      "area": "Application and web",
+      "title": "MDN: Offline and background operation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_032",
+      "area": "Application and web",
+      "title": "Vite: Building for production",
+      "url": "https://vite.dev/guide/build",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_033",
+      "area": "Application and web",
+      "title": "Vite: Static deployment",
+      "url": "https://vite.dev/guide/static-deploy",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_034",
+      "area": "Application and web",
+      "title": "Next.js: Static exports",
+      "url": "https://nextjs.org/docs/app/guides/static-exports",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_035",
+      "area": "Application and web",
+      "title": "React Native: Native components",
+      "url": "https://reactnative.dev/docs/intro-react-native-components",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_036",
+      "area": "Application and web",
+      "title": "React Native: Environment setup",
+      "url": "https://reactnative.dev/docs/set-up-your-environment",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_037",
+      "area": "Application and web",
+      "title": "Flutter: Supported platforms",
+      "url": "https://docs.flutter.dev/reference/supported-platforms",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_038",
+      "area": "Application and web",
+      "title": "Flutter: Architectural overview",
+      "url": "https://docs.flutter.dev/resources/architectural-overview",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_039",
+      "area": "Application and web",
+      "title": "Tauri: Security",
+      "url": "https://tauri.app/security/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_040",
+      "area": "Application and web",
+      "title": "Tauri: Process model",
+      "url": "https://tauri.app/concept/process-model/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_041",
+      "area": "Application and web",
+      "title": "Electron: Overview",
+      "url": "https://www.electronjs.org/docs/latest",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_042",
+      "area": "Application and web",
+      "title": "Electron: Process model",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/process-model",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_043",
+      "area": "Styling, plugins, and APIs",
+      "title": "Tailwind CSS: Styling with utility classes",
+      "url": "https://tailwindcss.com/docs/styling-with-utility-classes",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_044",
+      "area": "Styling, plugins, and APIs",
+      "title": "Tailwind CSS: Theme variables",
+      "url": "https://tailwindcss.com/docs/theme",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_045",
+      "area": "Styling, plugins, and APIs",
+      "title": "Chrome Extensions: Declare permissions",
+      "url": "https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_046",
+      "area": "Styling, plugins, and APIs",
+      "title": "Chrome Extensions: Migrate to service workers",
+      "url": "https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_047",
+      "area": "Styling, plugins, and APIs",
+      "title": "VS Code: Extension API",
+      "url": "https://code.visualstudio.com/api/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_048",
+      "area": "Styling, plugins, and APIs",
+      "title": "VS Code: Web extensions",
+      "url": "https://code.visualstudio.com/api/extension-guides/web-extensions",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_049",
+      "area": "Styling, plugins, and APIs",
+      "title": "Model Context Protocol: Introduction",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_050",
+      "area": "Styling, plugins, and APIs",
+      "title": "Model Context Protocol: Specification overview",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_051",
+      "area": "Styling, plugins, and APIs",
+      "title": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_052",
+      "area": "Styling, plugins, and APIs",
+      "title": "FastAPI: Features",
+      "url": "https://fastapi.tiangolo.com/features/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_053",
+      "area": "Styling, plugins, and APIs",
+      "title": "AWS Lambda: Event functions",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_054",
+      "area": "Styling, plugins, and APIs",
+      "title": "Cloudflare Workers: Overview",
+      "url": "https://developers.cloudflare.com/workers/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_055",
+      "area": "Data, security, and accessibility",
+      "title": "SQLite: About",
+      "url": "https://www.sqlite.org/about.html",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_056",
+      "area": "Data, security, and accessibility",
+      "title": "SQLite: Appropriate uses",
+      "url": "https://www.sqlite.org/whentouse.html",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_057",
+      "area": "Data, security, and accessibility",
+      "title": "PostgreSQL: About",
+      "url": "https://www.postgresql.org/about/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_058",
+      "area": "Data, security, and accessibility",
+      "title": "PostgreSQL: Transactions",
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_059",
+      "area": "Data, security, and accessibility",
+      "title": "MongoDB: Documents",
+      "url": "https://www.mongodb.com/docs/manual/core/document/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_060",
+      "area": "Data, security, and accessibility",
+      "title": "Cloud Firestore: Offline access",
+      "url": "https://firebase.google.com/docs/firestore/manage-data/enable-offline",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_061",
+      "area": "Data, security, and accessibility",
+      "title": "Redis: Data types",
+      "url": "https://redis.io/docs/latest/data-types/",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_062",
+      "area": "Data, security, and accessibility",
+      "title": "pgvector: Vector similarity search for PostgreSQL",
+      "url": "https://github.com/pgvector/pgvector",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_063",
+      "area": "Data, security, and accessibility",
+      "title": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_064",
+      "area": "Data, security, and accessibility",
+      "title": "OWASP ASVS",
+      "url": "https://asvs.owasp.org/",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_065",
+      "area": "Data, security, and accessibility",
+      "title": "NIST Secure Software Development Framework",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    }
+  ]
+}

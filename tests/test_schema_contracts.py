@@ -27,6 +27,19 @@ class SchemaContractTests(unittest.TestCase):
     def test_repository_machine_records_match_closed_contracts(self) -> None:
         self.assertEqual([], validate_schema_contracts.validate(ROOT))
 
+    def test_technology_stack_catalog_is_closed_and_reference_only(self) -> None:
+        catalog = json.loads((ROOT / "registry" / "technology-stack-catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual("REFERENCE_ONLY", catalog["authority"])
+        self.assertEqual(12, len(catalog["matrices"]))
+        temp, root = self.fixture()
+        try:
+            path = root / "registry" / "technology-stack-catalog.json"
+            catalog["unreviewed_authority"] = "COMPLIANCE"
+            write_json(path, catalog)
+            self.assertIn("unexpected property", validate_schema_contracts.validate(root)[0])
+        finally:
+            temp.cleanup()
+
     def test_unknown_source_property_fails_closed(self) -> None:
         temp, root = self.fixture()
         try:

@@ -23,6 +23,7 @@ DOCUMENT_CONTRACTS = {
     "schema/representation-policy.schema.json": "machine/representation-policy.json",
     "schema/publication-state.schema.json": "machine/publication-state.json",
     "schema/readme-machine-index.schema.json": "README.json",
+    "schema/technology-stack-catalog.schema.json": "registry/technology-stack-catalog.json",
     "schema/source-provenance-audit.schema.json": "machine/source-provenance-audit.v1.json",
     "schema/source-monitor-policy.schema.json": "machine/source-monitor-policy.json",
     "schema/source-monitor-baseline.schema.json": "machine/source-monitor-baseline.v1.json",

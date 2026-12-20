@@ -113,6 +113,18 @@ class RegistryValidatorTests(unittest.TestCase):
             ),
         )
 
+    def test_duplicate_technology_catalog_row_id_is_rejected(self):
+        temp, root = self.fixture()
+        try:
+            path = root / "registry" / "technology-stack-catalog.json"
+            catalog = json.loads(path.read_text(encoding="utf-8"))
+            matrix = catalog["matrices"][0]
+            matrix["rows"].append(dict(matrix["rows"][0]))
+            write_json(path, catalog)
+            self.assertIn("duplicate technology stack row", validate_registry.validate(root, today=TODAY)[0])
+        finally:
+            temp.cleanup()
+
     def test_manifest_record_path_drift_is_rejected(self):
         temp, root = self.fixture()
         try:

@@ -10,7 +10,8 @@
     "jurisdictions": "registry/jurisdictions.json",
     "providers": "registry/providers.json",
     "source_status": "registry/source-status.json",
-    "review_due": "registry/review-due.json"
+    "review_due": "registry/review-due.json",
+    "technology_stack_catalog": "registry/technology-stack-catalog.json"
   },
   "record_counts": {
     "sources": 8,
@@ -18,6 +19,8 @@
     "jurisdictions": 7,
     "providers": 7,
     "source_status": 8,
-    "review_due": 8
+    "review_due": 8,
+    "technology_stack_catalog_matrices": 12,
+    "technology_stack_catalog_rows": 81
   }
 }
