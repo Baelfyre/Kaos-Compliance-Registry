@@ -30,7 +30,7 @@ class SchemaContractTests(unittest.TestCase):
     def test_technology_stack_catalog_is_closed_and_reference_only(self) -> None:
         catalog = json.loads((ROOT / "registry" / "technology-stack-catalog.json").read_text(encoding="utf-8"))
         self.assertEqual("REFERENCE_ONLY", catalog["authority"])
-        self.assertEqual(12, len(catalog["matrices"]))
+        self.assertEqual(13, len(catalog["matrices"]))
         temp, root = self.fixture()
         try:
             path = root / "registry" / "technology-stack-catalog.json"

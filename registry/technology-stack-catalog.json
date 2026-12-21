@@ -1,17 +1,18 @@
 {
   "schema_version": "kaos.technology-stack-catalog.v1",
   "catalog_id": "kaos.technology-stack-catalog",
-  "catalog_version": "0.1.0",
+  "catalog_version": "0.2.0",
   "status": "DRAFT",
   "authority": "REFERENCE_ONLY",
   "prepared_on": "2026-12-20",
-  "purpose": "Provide a requirements-led comparison of programming languages, frontend and backend stacks, application architectures, plugins, APIs, API providers, databases, and cross-cutting engineering choices.",
+  "purpose": "Provide requirements-led comparisons of software technology stacks and 3D modeling, rendering, interchange, and digital-asset delivery choices.",
   "positioning": [
     "This catalog is a decision aid, not a universal default stack or a compliance obligation.",
     "A project assessment must apply hard requirements first, then compare project-specific priorities and explain tradeoffs.",
     "Exact vendor prices, support windows, platform limits, and terms are time-sensitive. Record verified date, region, workload, units, and source when material.",
     "Unknown facts that affect a must-have requirement stay unresolved. Do not convert estimates into measured capacity facts.",
-    "A Steward stack-fit recommendation is an advisory requirements assessment. Clockwork owns technical validation, architecture, and the final selected stack."
+    "A Steward stack-fit recommendation is an advisory requirements assessment. Clockwork owns technical validation, architecture, and the final selected stack.",
+    "3D tool, format, renderer, and asset-budget examples are conditional; a named format specification applies only when the selected project target requires it."
   ],
   "selection_method": [
     "Record the project context and minimum intake fields before comparing options.",
@@ -19,7 +20,8 @@
     "Rate each relevant dimension as Strong, Conditional, Weak, or Not assessed and state the evidence and tradeoff.",
     "Record development and operations complexity separately when they differ, plus dependency burden and cost drivers.",
     "Do not choose a winner by adding scores. If project-specific weights are useful, record them and retain the underlying criteria and unresolved facts.",
-    "Use the smallest architecture and dependency set that satisfies accepted requirements; reassess after material changes."
+    "Use the smallest architecture and dependency set that satisfies accepted requirements; reassess after material changes.",
+    "For 3D work, compare authoring source, interchange format, renderer/runtime, target support, and project-specific asset budgets separately. Validate a representative export in its destination."
   ],
   "ownership": [
     {
@@ -172,6 +174,13 @@
         "Intake field": "Constraints",
         "Examples": "Required platforms, procurement rules, existing contracts, vendor restrictions, licensing or compliance obligations"
       }
+    },
+    {
+      "row_id": "3d_asset_delivery_profile",
+      "values": {
+        "Intake field": "3D asset delivery profile",
+        "Examples": "Still render, editable DCC or CAD source, static mesh, interactive web or game scene, animation, USD scene, or STEP product data; target application, platform, units, axis, precision, performance, and accessibility needs"
+      }
     }
   ],
   "stack_layers": [
@@ -229,6 +238,14 @@
         "Layer": "Delivery and operations",
         "What it does": "Build, host, observe, update, and recover the product",
         "Examples": "Static host, app store, serverless runtime, container platform, CI/CD"
+      }
+    },
+    {
+      "row_id": "3d_authoring_interchange_and_rendering",
+      "values": {
+        "Layer": "3D authoring, interchange, and rendering",
+        "What it does": "Creates, packages, transfers, and displays 3D assets",
+        "Examples": "Blender or an existing DCC/CAD tool; glTF/GLB, USD, STEP; Three.js or an existing renderer; MaterialX, OpenPBR, or KTX2 only when supported and needed"
       }
     }
   ],
@@ -413,6 +430,14 @@
         "Dimension": "Standards and compliance",
         "Questions to check": "Which standards or provider requirements apply to this project, and which are optional?",
         "Primary review": "Governor for legal/compliance; relevant specialist for technical requirements"
+      }
+    },
+    {
+      "row_id": "asset_pipeline_and_target_interoperability",
+      "values": {
+        "Dimension": "3D asset pipeline and target interoperability",
+        "Questions to check": "Does the source/export/renderer preserve required geometry, dimensions, units, axes, materials, textures, animation, scene composition, metadata, and receiving-system behavior? Can the asset be edited and validated on the target devices?",
+        "Primary review": "Clockwork for technical feasibility and final selection; relevant domain owners for UX, accessibility, security, validation, and applicable terms"
       }
     }
   ],
@@ -1394,6 +1419,63 @@
           }
         }
       ]
+    },
+    {
+      "matrix_id": "3d_asset_pipelines",
+      "title": "7. 3D modeling, rendering, and digital-asset delivery",
+      "columns": [
+        "Deliverable or need",
+        "Candidate path",
+        "Fit conditions",
+        "Tradeoffs and evidence to check"
+      ],
+      "rows": [
+        {
+          "row_id": "still_or_static_visual",
+          "values": {
+            "Deliverable or need": "Still render or static visual",
+            "Candidate path": "Existing DCC -> approved image format; retain native project only when future editing is required",
+            "Fit conditions": "3D adds visual value but no interactive runtime behavior is needed",
+            "Tradeoffs and evidence to check": "Render quality and image dimensions; do not add a real-time renderer or web framework without a separate requirement"
+          }
+        },
+        {
+          "row_id": "interactive_web_asset",
+          "values": {
+            "Deliverable or need": "Interactive browser asset",
+            "Candidate path": "Existing DCC -> glTF 2.0 / GLB -> existing web renderer; Three.js or React Three Fiber only when the current app fits",
+            "Fit conditions": "Target browsers and devices support the required format features and renderer",
+            "Tradeoffs and evidence to check": "Axis and scale, material/extension support, texture/decode size, GPU behavior, keyboard and pointer alternatives, and target-device performance"
+          }
+        },
+        {
+          "row_id": "scene_composition_and_lookdev",
+          "values": {
+            "Deliverable or need": "Composed scene or multi-tool visual pipeline",
+            "Candidate path": "Existing DCC tools -> USD; MaterialX or OpenPBR only when shared look development is required",
+            "Fit conditions": "Scene layers, variants, references, or interchange across participating tools are material requirements",
+            "Tradeoffs and evidence to check": "Schema and renderer support, material mapping, stage-level up-axis and meters-per-unit, package resolution, and actual import/render fidelity"
+          }
+        },
+        {
+          "row_id": "precision_product_data",
+          "values": {
+            "Deliverable or need": "CAD or manufacturing handoff",
+            "Candidate path": "Existing CAD-native source -> requested ISO 10303 / STEP application protocol and version",
+            "Fit conditions": "Receiving system needs dimensions, product structure, or engineering data rather than a display mesh alone",
+            "Tradeoffs and evidence to check": "Receiver-supported protocol, units, tolerances, assemblies, geometry semantics, and verified round-trip/import results"
+          }
+        },
+        {
+          "row_id": "procedural_or_ai_assisted_assets",
+          "values": {
+            "Deliverable or need": "Procedural variants or AI-assisted model creation",
+            "Candidate path": "Existing procedural DCC or selected generator -> DCC inspection and cleanup -> destination-specific export",
+            "Fit conditions": "Repeated inputs, parameterized variants, or AI-assisted ideation materially reduce task effort",
+            "Tradeoffs and evidence to check": "Reproducible inputs/settings, hidden-surface inspection, topology and texture suitability, provider-specific limits, source traceability, and final destination validation"
+          }
+        }
+      ]
     }
   ],
   "standards_and_engineering_references": [
@@ -1444,6 +1526,48 @@
       "reference": "Versioning and compatibility requirements",
       "url": "",
       "use": "Define versioning, compatibility, deprecation, errors, and migration before exposing a contract to independent consumers."
+    },
+    {
+      "topic": "3D real-time asset interchange",
+      "reference": "Khronos glTF 2.0 Specification",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "use": "Use when glTF/GLB is selected. Apply its defined coordinate system, meter units, material texture semantics, and extension requirements to that delivery target."
+    },
+    {
+      "topic": "3D scene composition and interchange",
+      "reference": "OpenUSD documentation",
+      "url": "https://openusd.org/release/intro.html",
+      "use": "Use when USD scene composition or interchange is selected. Declare stage units and up-axis and verify the receiving tools support the required schemas and composition behavior."
+    },
+    {
+      "topic": "Material and look-development interchange",
+      "reference": "MaterialX specification",
+      "url": "https://materialx.org/Specification.html",
+      "use": "Use only when cross-application material/look exchange is required; verify node and renderer support."
+    },
+    {
+      "topic": "Computer-graphics surface shading",
+      "reference": "OpenPBR Surface specification",
+      "url": "https://academysoftwarefoundation.github.io/OpenPBR/",
+      "use": "Consider when a shared surface-shading model is required and participating authoring tools and renderers implement compatible support."
+    },
+    {
+      "topic": "GPU texture container",
+      "reference": "Khronos KTX 2.0 specification",
+      "url": "https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html",
+      "use": "Consider when target loader and GPU support the required KTX2 format and supercompression path; verify actual decode and visual behavior."
+    },
+    {
+      "topic": "CAD product-data interchange",
+      "reference": "ISO 10303-21:2016",
+      "url": "https://www.iso.org/standard/63141.html",
+      "use": "Use only for an applicable ISO 10303 product-data exchange workflow; select the required application protocol and version with the receiving system."
+    },
+    {
+      "topic": "Accessible interactive 3D interfaces",
+      "reference": "WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "use": "Apply to relevant web UI controls and content according to the project's target conformance scope. Provide keyboard and non-gesture alternatives as required; this is not certification of a model file."
     }
   ],
   "decision_record_fields": [
@@ -2049,6 +2173,69 @@
       "reference_kind": "OFFICIAL_DOCUMENTATION_REFERENCE",
       "review_state": "CANDIDATE_PRIMARY_REFERENCE",
       "notes": "Verify the current version, scope, platform support, terms, and pricing that apply to the project before relying on this reference."
+    },
+    {
+      "reference_id": "ref_066",
+      "area": "3D asset engineering and delivery",
+      "title": "Khronos glTF 2.0 Specification",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Official format specification; use for glTF coordinate, units, scene, material, texture, and extension behavior when glTF is the selected delivery format. Source checked 2026-12-20; recheck current version and scope when used."
+    },
+    {
+      "reference_id": "ref_067",
+      "area": "3D asset engineering and delivery",
+      "title": "OpenUSD Introduction",
+      "url": "https://openusd.org/release/intro.html",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Official project documentation for USD scene description and composition; verify the current release and consumer support. Source checked 2026-12-20; recheck current version and scope when used."
+    },
+    {
+      "reference_id": "ref_068",
+      "area": "3D asset engineering and delivery",
+      "title": "MaterialX Specification",
+      "url": "https://materialx.org/Specification.html",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Official open standard for cross-application material and look-development descriptions; target support remains renderer-dependent. Source checked 2026-12-20; recheck current version and scope when used."
+    },
+    {
+      "reference_id": "ref_069",
+      "area": "3D asset engineering and delivery",
+      "title": "OpenPBR Surface Specification",
+      "url": "https://academysoftwarefoundation.github.io/OpenPBR/",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Official computer-graphics surface shading model specification; use only where participating tools support it. Source checked 2026-12-20; recheck current version and scope when used."
+    },
+    {
+      "reference_id": "ref_070",
+      "area": "3D asset engineering and delivery",
+      "title": "KTX 2.0 Specification",
+      "url": "https://registry.khronos.org/KTX/specs/2.0/ktxspec.v2.html",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Official GPU texture container specification; verify required loader, extension, and decode support. Source checked 2026-12-20; recheck current version and scope when used."
+    },
+    {
+      "reference_id": "ref_071",
+      "area": "3D asset engineering and delivery",
+      "title": "ISO 10303-21:2016",
+      "url": "https://www.iso.org/standard/63141.html",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Official ISO record for the clear-text exchange structure used by the ISO 10303 series; select an applicable product-data protocol and version. Source checked 2026-12-20; recheck current version and scope when used."
+    },
+    {
+      "reference_id": "ref_072",
+      "area": "3D asset engineering and delivery",
+      "title": "Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "W3C Recommendation for relevant web content and controls; apply according to the project's conformance target, not to certify a model file. Source checked 2026-12-20; recheck current version and scope when used."
     }
   ]
 }
