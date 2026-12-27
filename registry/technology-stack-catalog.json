@@ -1,10 +1,10 @@
 {
   "schema_version": "kaos.technology-stack-catalog.v1",
   "catalog_id": "kaos.technology-stack-catalog",
-  "catalog_version": "0.2.0",
+  "catalog_version": "0.3.0",
   "status": "DRAFT",
   "authority": "REFERENCE_ONLY",
-  "prepared_on": "2026-12-20",
+  "prepared_on": "2026-12-27",
   "purpose": "Provide requirements-led comparisons of software technology stacks and 3D modeling, rendering, interchange, and digital-asset delivery choices.",
   "positioning": [
     "This catalog is a decision aid, not a universal default stack or a compliance obligation.",
@@ -21,7 +21,13 @@
     "Record development and operations complexity separately when they differ, plus dependency burden and cost drivers.",
     "Do not choose a winner by adding scores. If project-specific weights are useful, record them and retain the underlying criteria and unresolved facts.",
     "Use the smallest architecture and dependency set that satisfies accepted requirements; reassess after material changes.",
-    "For 3D work, compare authoring source, interchange format, renderer/runtime, target support, and project-specific asset budgets separately. Validate a representative export in its destination."
+    "For 3D work, compare authoring source, interchange format, renderer/runtime, target support, and project-specific asset budgets separately. Validate a representative export in its destination.",
+    "Compare deployment topology and internal modularity separately. A modular monolith is one deployment unit organized around explicit module contracts; a tightly coupled monolith is an architectural risk, not a required starting point.",
+    "Define module boundaries around cohesive capabilities. Assign write ownership for data, expose public operations or events, and check imports and data access for boundary violations. Modules may share a database when ownership is enforced.",
+    "For example, orders can request payment authorization through the payments contract. Keep payment persistence behind that contract and define failure and transaction behavior.",
+    "Consider extracting a service when evidence supports independent deployment, scaling, isolation or ownership. Assess network failures, data consistency, observability, security and operations before splitting.",
+    "Treat scale scenarios as starting hypotheses. Evaluate team capacity, traffic and data growth, reliability targets and operational maturity separately. A small team can serve high traffic, and a large team can still benefit from one deployment.",
+    "For a monolith, test whether replicas, caching, database tuning or background work meet measured needs before introducing services. Select changes that fit the workload and consistency requirements."
   ],
   "ownership": [
     {
@@ -1355,6 +1361,106 @@
       ]
     },
     {
+      "matrix_id": "application_architecture",
+      "title": "5.12 Application architecture and deployment boundaries",
+      "columns": [
+        "Option",
+        "Strongest fit",
+        "Advantages",
+        "Disadvantages and risks",
+        "Typical dependencies",
+        "Relative burden"
+      ],
+      "rows": [
+        {
+          "row_id": "coupled_monolith",
+          "values": {
+            "Option": "Tightly coupled monolith",
+            "Strongest fit": "Existing applications with shared internals that need incremental boundary cleanup",
+            "Advantages": "One deployment and in-process calls can simplify operations and transactions",
+            "Disadvantages and risks": "Cross-module data access and cyclic dependencies increase change impact; prioritize identifying responsibilities and reducing coupling",
+            "Typical dependencies": "Application runtime, database, deployment and tests",
+            "Relative burden": "Low operational burden at small scale; maintenance burden can grow"
+          }
+        },
+        {
+          "row_id": "modular_monolith",
+          "values": {
+            "Option": "Modular monolith",
+            "Strongest fit": "One product benefits from cohesive modules and a shared deployment or transaction boundary",
+            "Advantages": "Public module contracts and data ownership localize changes; in-process calls avoid inter-service network hops",
+            "Disadvantages and risks": "Boundary rules can erode without checks; modules typically release together and scale as a deployment unit",
+            "Typical dependencies": "Application runtime, module contracts, ownership rules, boundary tests, database and observability as needed",
+            "Relative burden": "Often lower operational burden than distributed services; module design still requires effort"
+          }
+        },
+        {
+          "row_id": "microservices",
+          "values": {
+            "Option": "Microservices",
+            "Strongest fit": "Independent deployment, scaling or isolation has a demonstrated benefit and the team can operate distributed systems",
+            "Advantages": "Services can evolve, deploy and scale independently when contracts and data ownership support it",
+            "Disadvantages and risks": "Network failures, distributed consistency, versioning, observability and deployment coordination add complexity",
+            "Typical dependencies": "Service APIs or events, identity, deployment automation, monitoring and data ownership per service",
+            "Relative burden": "Often higher operational burden; assess against team capability and workload"
+          }
+        }
+      ]
+    },
+    {
+      "matrix_id": "architecture_scale_fit",
+      "title": "5.13 Architecture fit by team and system scale",
+      "columns": [
+        "Context",
+        "Starting candidate",
+        "Why it fits",
+        "When to reconsider",
+        "Evidence to collect"
+      ],
+      "rows": [
+        {
+          "row_id": "solo_small",
+          "values": {
+            "Context": "Solo developer or small internal tool, limited workflows",
+            "Starting candidate": "Simple monolith or single application with clear modules as needed",
+            "Why it fits": "A single deployment and straightforward debugging keep overhead low for CRUD tools and small web apps.",
+            "When to reconsider": "Add explicit modules when responsibilities or change patterns diverge. Consider managed services if operational capacity is limited.",
+            "Evidence to collect": "Required workflows, expected traffic, backup and recovery needs, hosting cost, maintenance time."
+          }
+        },
+        {
+          "row_id": "startup_early",
+          "values": {
+            "Context": "Early startup or small product team, evolving domain",
+            "Starting candidate": "Modular monolith for a growing product such as orders, payments and accounts",
+            "Why it fits": "Cohesive modules support fast iteration while a shared deployment simplifies operations and local transactions.",
+            "When to reconsider": "Revisit when a capability has a measured scaling, isolation or release constraint. Avoid splitting solely because growth is expected.",
+            "Evidence to collect": "Change frequency, module dependencies, transaction needs, traffic profile, team capacity and deployment cadence."
+          }
+        },
+        {
+          "row_id": "growing_teams",
+          "values": {
+            "Context": "Growing product with several teams or distinct business capabilities",
+            "Starting candidate": "Modular monolith or a small number of independently deployed services where justified",
+            "Why it fits": "Explicit contracts and data ownership reduce cross-team coupling. Selective extraction can address a specific bottleneck.",
+            "When to reconsider": "Extract a capability when the benefit of independent ownership, deployment or scaling outweighs distributed failure and consistency costs.",
+            "Evidence to collect": "Cross-module changes, service-level targets, resource hotspots, release contention and operational readiness."
+          }
+        },
+        {
+          "row_id": "large_complex",
+          "values": {
+            "Context": "Large platform or enterprise with distinct reliability, scale or ownership needs",
+            "Starting candidate": "Microservices where independent operation is justified, with modular monoliths retained where appropriate",
+            "Why it fits": "Independent deployment and scaling can serve separate domains and service-level targets when teams can operate them.",
+            "When to reconsider": "Keep tightly coupled transactional workflows together when separation adds coordination. Reassess services that require frequent synchronized releases.",
+            "Evidence to collect": "Measured workload and failure modes, data consistency and security boundaries, observability, incident response and total cost."
+          }
+        }
+      ]
+    },
+    {
       "matrix_id": "cross_cutting_categories",
       "title": "6. Cross-cutting categories to extend",
       "columns": [
@@ -1568,6 +1674,24 @@
       "reference": "WCAG 2.2",
       "url": "https://www.w3.org/TR/WCAG22/",
       "use": "Apply to relevant web UI controls and content according to the project's target conformance scope. Provide keyboard and non-gesture alternatives as required; this is not certification of a model file."
+    },
+    {
+      "topic": "Application architecture",
+      "reference": "AWS Prescriptive Guidance: Decomposing monoliths into microservices",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/",
+      "use": "Use as vendor-authored modernization guidance when evaluating decomposition costs and migration options."
+    },
+    {
+      "topic": "Application architecture",
+      "reference": "Microsoft Azure Architecture Center: Microservices architecture style",
+      "url": "https://learn.microsoft.com/azure/architecture/microservices/",
+      "use": "Use to examine service autonomy, data ownership and distributed operational tradeoffs."
+    },
+    {
+      "topic": "Application architecture",
+      "reference": "Shopify Engineering: The State of Shopify’s Monolith",
+      "url": "https://shopify.engineering/shopify-monolith",
+      "use": "Use as a first-party case study of component boundaries, contracts and dependency management. Its implementation is not a universal requirement."
     }
   ],
   "decision_record_fields": [
@@ -2236,6 +2360,33 @@
       "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
       "review_state": "CANDIDATE_PRIMARY_REFERENCE",
       "notes": "W3C Recommendation for relevant web content and controls; apply according to the project's conformance target, not to certify a model file. Source checked 2026-12-20; recheck current version and scope when used."
+    },
+    {
+      "reference_id": "ref_073",
+      "area": "Application architecture",
+      "title": "AWS Prescriptive Guidance: Decomposing monoliths into microservices",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Use as vendor-authored modernization guidance when evaluating decomposition costs and migration options. Source checked 2026-12-27; recheck scope when used."
+    },
+    {
+      "reference_id": "ref_074",
+      "area": "Application architecture",
+      "title": "Microsoft Azure Architecture Center: Microservices architecture style",
+      "url": "https://learn.microsoft.com/azure/architecture/microservices/",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Use to examine service autonomy, data ownership and distributed operational tradeoffs. Source checked 2026-12-27; recheck scope when used."
+    },
+    {
+      "reference_id": "ref_075",
+      "area": "Application architecture",
+      "title": "Shopify Engineering: The State of Shopify’s Monolith",
+      "url": "https://shopify.engineering/shopify-monolith",
+      "reference_kind": "STANDARD_OR_ENGINEERING_GUIDANCE",
+      "review_state": "CANDIDATE_PRIMARY_REFERENCE",
+      "notes": "Use as a first-party case study of component boundaries, contracts and dependency management. Its implementation is not a universal requirement. Source checked 2026-12-27; recheck scope when used."
     }
   ]
 }

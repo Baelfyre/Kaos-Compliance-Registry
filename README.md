@@ -129,6 +129,23 @@ See [`docs/INTERNATIONAL_PRIVACY_PILOT.md`](docs/INTERNATIONAL_PRIVACY_PILOT.md)
 | AI usage & AI systems | `NEXT_EXPANSION` | AI regulation, risk frameworks, model/provider rules |
 | Provider/platform requirements | `NEXT_EXPANSION` | App stores, operating systems, cloud and developer platforms |
 
+## Application architecture comparison
+
+The technology stack catalog compares tightly coupled monoliths, modular monoliths, and microservices. Use the comparison to assess deployment needs, module contracts, data ownership, and operational complexity. A modular monolith can share a deployment and database while preserving module boundaries. Consider service extraction when project evidence supports the additional operational cost.
+
+The scale guide offers starting candidates for different contexts.
+
+| Context | Starting candidate | Reconsider when |
+| --- | --- | --- |
+| Solo or small internal tool | Simple monolith with modules as needed | Responsibilities diverge or operational needs grow |
+| Early startup | Modular monolith | Measured scaling, isolation, or release constraints emerge |
+| Growing teams | Modular monolith or selective service extraction | Independent ownership or deployment benefits justify the cost |
+| Large platform | Microservices where independent operation is justified | Services frequently change together or add unnecessary coordination |
+
+Team size alone does not determine architecture. Assess traffic, data growth, reliability targets, deployment cadence, and operational capacity. Record the selected architecture and its tradeoffs in the project decision record.
+
+This guidance is reference-only.
+
 ## Provider and platform catalog
 
 Provider entries currently establish structure only. They are not yet source-backed policy obligation sets.
