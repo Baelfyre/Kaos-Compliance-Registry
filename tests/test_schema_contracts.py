@@ -30,7 +30,7 @@ class SchemaContractTests(unittest.TestCase):
     def test_technology_stack_catalog_is_closed_and_reference_only(self) -> None:
         catalog = json.loads((ROOT / "registry" / "technology-stack-catalog.json").read_text(encoding="utf-8"))
         self.assertEqual("REFERENCE_ONLY", catalog["authority"])
-        self.assertEqual(13, len(catalog["matrices"]))
+        self.assertEqual(15, len(catalog["matrices"]))
         temp, root = self.fixture()
         try:
             path = root / "registry" / "technology-stack-catalog.json"
@@ -39,6 +39,22 @@ class SchemaContractTests(unittest.TestCase):
             self.assertIn("unexpected property", validate_schema_contracts.validate(root)[0])
         finally:
             temp.cleanup()
+
+    def test_application_architecture_comparison_is_present(self) -> None:
+        catalog = json.loads((ROOT / "registry" / "technology-stack-catalog.json").read_text(encoding="utf-8"))
+        matrix = next((item for item in catalog["matrices"] if item["matrix_id"] == "application_architecture"), None)
+        self.assertIsNotNone(matrix)
+        self.assertTrue({"coupled_monolith", "modular_monolith", "microservices"}.issubset(
+            {row["row_id"] for row in matrix["rows"]}
+        ))
+
+    def test_architecture_scale_scenarios_are_present(self) -> None:
+        catalog = json.loads((ROOT / "registry" / "technology-stack-catalog.json").read_text(encoding="utf-8"))
+        matrix = next((item for item in catalog["matrices"] if item["matrix_id"] == "architecture_scale_fit"), None)
+        self.assertIsNotNone(matrix)
+        self.assertTrue({"solo_small", "startup_early", "growing_teams", "large_complex"}.issubset(
+            {row["row_id"] for row in matrix["rows"]}
+        ))
 
     def test_unknown_source_property_fails_closed(self) -> None:
         temp, root = self.fixture()
